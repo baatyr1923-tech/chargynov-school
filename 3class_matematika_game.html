@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ky"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Математика дүйнөсүнө саякат</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#e8f5ff,#fff5d9);color:#17324d;min-height:100vh;display:grid;place-items:center;padding:18px}.game{width:min(720px,100%);background:white;border-radius:24px;padding:clamp(20px,5vw,40px);box-shadow:0 12px 40px #17324d20;text-align:center}.tag{color:#3976a8;font-weight:700}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0}.pill{background:#eef6ff;border-radius:999px;padding:10px 16px;font-weight:bold}.timer{font-size:1.2rem;color:#b13b37}.bar{height:10px;background:#edf0f4;border-radius:20px;overflow:hidden;margin:14px 0 24px}.fill{height:100%;width:100%;background:#49a879;transition:width 1s linear}.question{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;margin:28px 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answers button,.mainbtn{border:0;border-radius:14px;padding:16px;font-size:1.2rem;font-weight:700;cursor:pointer;background:#eaf4ff;color:#174d78}.answers button:hover,.mainbtn:hover{filter:brightness(.96)}button:disabled{opacity:.65;cursor:default}.feedback{min-height:32px;font-weight:bold;margin:16px}.mainbtn{background:#2478b9;color:white;padding:14px 24px}.hidden{display:none}.small{color:#607487;font-size:.95rem}@media(max-width:420px){.answers{grid-template-columns:1fr}.top{flex-wrap:wrap;justify-content:center}}
+</style></head><body><main class="game"><div class="tag">3-КЛАСС • 2-ЧЕЙРЕК</div><h1>Математика дүйнөсүнө саякат 🌟</h1><p class="small">Тапшырмаларды туура жана тез чыгар! Ар бир суроого 30 секунд берилет.</p>
+<section id="start"><p>10 тапшырма · Кошуу, кемитүү, көбөйтүү, бөлүү жана логика</p><button class="mainbtn" id="startBtn">Оюнду баштоо</button></section>
+<section id="play" class="hidden"><div class="top"><span class="pill" id="progress">1 / 10</span><span class="pill">Упай: <span id="score">0</span></span><span class="pill timer">⏱ <span id="seconds">30</span> сек.</span></div><div class="bar"><div class="fill" id="fill"></div></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="mainbtn hidden" id="nextBtn">Кийинки тапшырма</button></section>
+<section id="end" class="hidden"><h2>Азаматсың! 🎉</h2><p class="question" id="result"></p><p id="remark"></p><button class="mainbtn" id="againBtn">Кайра ойноо</button></section>
+</main><script>
+const tasks=[
+{q:'245 + 132 = ?',a:[367,377,357,387],c:0},
+{q:'600 − 275 = ?',a:[335,325,315,425],c:1},
+{q:'7 × 8 = ?',a:[54,56,64,48],c:1},
+{q:'54 ÷ 6 = ?',a:[8,7,9,6],c:2},
+{q:'Кайсы сан 430тан чоң?',a:[403,340,439,304],c:2},
+{q:'3 онд. 6 бирдик × 2 = ?',a:[62,72,76,82],c:1},
+{q:'Айжан 24 алма алып, 4 досуна тең бөлдү. Ар бирине канчадан тийди?',a:[4,5,6,8],c:2},
+{q:'Бир кутуда 8 карандаш бар. 5 кутуда канча карандаш?',a:[35,40,45,13],c:1},
+{q:'Уландысын тап: 5, 10, 15, 20, ...',a:[22,24,25,30],c:2},
+{q:'Периметри 20 см болгон квадраттын бир жагы канча?',a:['4 см','5 см','6 см','10 см'],c:1}
+];
+let order=[],idx=0,score=0,time=30,tick=null,locked=false;
+const $=id=>document.getElementById(id);
+function start(){order=[...tasks].sort(()=>Math.random()-.5);idx=0;score=0;$('score').textContent=score;$('start').classList.add('hidden');$('end').classList.add('hidden');$('play').classList.remove('hidden');show();}
+function show(){locked=false;time=30;$('seconds').textContent=time;$('fill').style.width='100%';$('progress').textContent=`${idx+1} / ${order.length}`;$('question').textContent=order[idx].q;$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('answers').innerHTML='';order[idx].a.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>answer(i);$('answers').appendChild(b)});clearInterval(tick);tick=setInterval(()=>{time--;$('seconds').textContent=time;$('fill').style.width=(time/30*100)+'%';if(time<=0){clearInterval(tick);answer(-1)}},1000)}
+function answer(i){if(locked)return;locked=true;clearInterval(tick);[...$('answers').children].forEach((b,j)=>{b.disabled=true;if(j===order[idx].c)b.style.background='#d8f5e3';if(j===i&&i!==order[idx].c)b.style.background='#ffe0df'});if(i===order[idx].c){score+=10;$('feedback').textContent='Туура! +10 упай 👏';}else{$('feedback').textContent=i===-1?'Убакыт бүттү!':'Туура эмес. Кийинкисинде аракет кыл!';}$('score').textContent=score;$('nextBtn').textContent=idx===order.length-1?'Жыйынтыкты көрүү':'Кийинки тапшырма';$('nextBtn').classList.remove('hidden');}
+function next(){idx++;if(idx>=order.length){clearInterval(tick);$('play').classList.add('hidden');$('end').classList.remove('hidden');$('result').textContent=`${score} / 100 упай`;$('remark').textContent=score>=80?'Мыкты! Сен математиканы жакшы билесиң!':score>=50?'Жакшы! Дагы машыгып, мыкты жыйынтыкка жет!':'Аракет кылганың жакшы! Дагы бир жолу ойноп көр!';}else show();}
+$('startBtn').onclick=start;$('nextBtn').onclick=next;$('againBtn').onclick=start;
+</script></body></html>
