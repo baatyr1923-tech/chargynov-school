@@ -55,7 +55,7 @@ h1 span{color:var(--mint)}
 .progress-wrap{margin:17px 0 20px}
 .progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;font-weight:800;margin-bottom:7px}
 .progress{height:10px;border-radius:99px;background:#263b53;overflow:hidden}
-.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--cyan));border-radius:99px;transition:width .25s}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--cyan));border-radius:99px;transition:width .25s}.timer-track{height:7px;margin:-7px 0 18px;background:#263b53;border-radius:99px;overflow:hidden}.timer-track i{display:block;width:100%;height:100%;background:var(--mint);transition:width .25s,background .25s;border-radius:99px}
 .challenge{background:linear-gradient(130deg,#10243a,#14233d);border:1px solid #2e4b68;border-radius:18px;padding:clamp(18px,3vw,27px)}
 .topic-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #42627d;background:#0a1a2b;border-radius:99px;color:var(--mint);font-size:12px;font-weight:900}
 .question{font-size:clamp(20px,3.4vw,29px);font-weight:850;line-height:1.25;margin:15px 0 12px}
@@ -141,6 +141,7 @@ footer{text-align:center;color:#8095ad;font-size:12px;padding:22px 0}
     <div class="progress-meta"><span id="modeLabel">ТЕХНО-АРЕНА</span><span id="progressLabel">0%</span></div>
     <div class="progress"><i id="progressBar"></i></div>
   </div>
+  <div class="timer-track"><i id="timerBar"></i></div>
   <div class="challenge">
     <span class="topic-tag" id="topicTag">🤖 Робот техникасы</span>
     <div class="question" id="questionText"></div>
@@ -315,16 +316,12 @@ function renderQuestion(){
   },1000);
 }
 function updateTimerBar(){
-  $("progressBar").style.width=(index/deck.length*100)+"%";
   const timePct=remaining/modeInfo[selectedMode].time*100;
   const timeColor=timePct<=25?"var(--pink)":timePct<=50?"var(--gold)":"var(--mint)";
   $("timeStat").style.color=timePct<=25?"var(--pink)":"var(--white)";
-  $("timeStat").title="Калган убакыт";
-  $("timeStat").dataset.percent=String(timePct);
   $("timeStat").style.textShadow=timePct<=25?"0 0 12px #ff6e91":"none";
-  $("progressBar").style.background="linear-gradient(90deg,var(--mint),var(--cyan))";
-  $("progressBar").style.width=(index/deck.length*100)+"%";
-  $("progressBar").parentElement.style.setProperty("--time",timeColor);
+  $("timerBar").style.width=timePct+"%";
+  $("timerBar").style.background=timeColor;
   const bar=$("timeStat").closest(".stat");
   if(bar)bar.style.borderColor=timePct<=25?"#854257":"#223951";
 }
