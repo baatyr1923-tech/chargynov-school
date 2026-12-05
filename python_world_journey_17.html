@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python — Шарттуу операторлор</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+    color: #1e293b;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #4338ca;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.info div {
+    background: #eef2ff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.progress-container {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #6366f1;
+    transition: width 0.3s;
+}
+
+.question-number {
+    color: #6366f1;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.code {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-size: 17px;
+    white-space: pre-wrap;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    padding: 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    background: white;
+    text-align: left;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: #6366f1;
+    background: #eef2ff;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.answer.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.answer.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.feedback {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+.feedback.correct {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.feedback.wrong {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+button.main-button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button.main-button:hover {
+    background: #4338ca;
+}
+
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+#nextButton {
+    display: none;
+}
+
+#result {
+    display: none;
+    text-align: center;
+}
+
+.result-score {
+    font-size: 50px;
+    color: #4f46e5;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.result-message {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+ 
+.timer-track{height:7px;width:110px;background:#e2e8f0;border-radius:9px;margin-top:7px;overflow:hidden}
+#timerBar{height:100%;width:100%;background:#4f46e5;transition:width .3s}
+#timerBar.urgent{background:#dc2626}
+.offline-art{max-width:220px;margin:0 auto 14px}
+.offline-art svg{display:block;width:100%;height:auto}
+.answer{min-height:54px;line-height:1.4;overflow-wrap:anywhere}
+.info div{min-width:0}
+\n@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+        margin: 10px auto;
+    }
+
+    .question {
+        font-size: 19px;
+    }
+
+    .answer {
+        font-size: 16px;
+    }
+
+    .info div {
+        flex: 1;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>🐍 Python дүйнөсүнө саякат</h1>
+    <div class="subtitle">
+        7-класс | Информатика | Шарттуу операторлор
+    </div>
+</header>
+
+<div id="game">
+
+    <div class="info">
+        <div>🏅 Деңгээл: <span id="level">Жеңил</span></div>
+        <div>⏱ Убакыт: <span id="timer">30 сек</span><div class="timer-track"><div id="timerBar"></div></div></div>
+        <div>⭐ Упай: <span id="score">0</span></div>
+        <div>📘 Тапшырма: <span id="current">1</span>/10</div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div class="question-number" id="questionNumber"></div>
+
+    <div class="question" id="question"></div>\n    <div id="offlineArt" class="offline-art"></div>
+
+    <div class="code hidden" id="code"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="main-button" id="nextButton">
+        Кийинки тапшырма →
+    </button>
+
+</div>
+
+<div id="result">
+
+    <h2>🎉 Оюн аяктады!</h2>
+
+    <div class="result-score">
+        <span id="finalScore">0</span>/100
+    </div>
+
+    <div class="result-message" id="resultMessage"></div>
+
+    <p>✅ Туура жооптор: <span id="correctCount"></span></p>
+
+    <p>❌ Туура эмес жооптор: <span id="wrongCount"></span></p>
+
+    <button class="main-button" id="reviewButton" onclick="startWrongReview()" style="display:none">
+        🔁 Ката кеткен тапшырмаларды кайталоо
+    </button>
+
+    <button class="main-button" onclick="restartGame()">
+        🔄 Кайра баштоо
+    </button>
+
+</div>
+
+</div>
+
+<script>
+const questions = [
+
+{
+    question: "1. Python тилинде шартты текшерүү үчүн кайсы оператор колдонулат?",
+    code: "",
+    answers: [
+        "for",
+        "if",
+        "print",
+        "input"
+    ],
+    correct: 1,
+    explanation: "if оператору берилген шартты текшерет. Эгер шарт туура болсо, анын ичиндеги буйруктар аткарылат."
+},
+
+{
+    question: "2. Төмөнкү коддун жыйынтыгы кандай болот?",
+    code: "x = 5\nif x > 3:\n    print(\"Ооба\")\nelse:\n    print(\"Жок\")",
+    answers: [
+        "Жок",
+        "5",
+        "Ооба",
+        "Ката чыгат"
+    ],
+    correct: 2,
+    explanation: "x = 5. 5 саны 3төн чоң болгондуктан, шарт True болот жана «Ооба» чыгат."
+},
+
+{
+    question: "3. Теңдикти текшерүү үчүн кайсы белги колдонулат?",
+    code: "",
+    answers: [
+        "=",
+        "==",
+        "!=",
+        ">="
+    ],
+    correct: 1,
+    explanation: "== эки маанинин тең экенин текшерет. Ал эми = өзгөрмөгө маани берүү үчүн колдонулат."
+},
+
+{
+    question: "4. Коддун жыйынтыгын тап.",
+    code: "a = 8\nif a < 5:\n    print(\"A\")\nelse:\n    print(\"B\")",
+    answers: [
+        "A",
+        "B",
+        "8",
+        "Эч нерсе чыкпайт"
+    ],
+    correct: 1,
+    explanation: "8 < 5 шарты туура эмес. Ошондуктан else бөлүгү аткарылып, B чыгат."
+},
+
+{
+    question: "5. Окуучунун упайы 60тан жогору же барабар болсо, «Өттү» деп чыгаруучу туура шарт кайсы?",
+    code: "",
+    answers: [
+        "if score > 60:",
+        "if score == 60:",
+        "if score >= 60:",
+        "if score < 60:"
+    ],
+    correct: 2,
+    explanation: ">= белгиси «чоң же барабар» дегенди билдирет. Ошондуктан 60 жана андан жогору упайлар өтөт."
+},
+
+{
+    question: "6. Төмөнкү программа эмне чыгарат?",
+    code: "x = 10\nif x == 10:\n    print(\"Туура\")\nelse:\n    print(\"Ката\")",
+    answers: [
+        "Ката",
+        "10",
+        "Туура",
+        "True"
+    ],
+    correct: 2,
+    explanation: "x өзгөрмөсүнүн мааниси 10го барабар. x == 10 шарты True болгондуктан, «Туура» чыгат."
+},
+
+{
+    question: "7. Эгер сан жуп болсо «Жуп», болбосо «Так» деп чыгаруу үчүн кайсы шарт туура?",
+    code: "",
+    answers: [
+        "if n / 2 == 0:",
+        "if n % 2 == 0:",
+        "if n == 2:",
+        "if n % 2 == 1:"
+    ],
+    correct: 1,
+    explanation: "% оператору бөлүүдөн калган калдыкты табат. Жуп санды 2ге бөлгөндө калдык 0 болот."
+},
+
+{
+    question: "8. Коддун жыйынтыгын тап.",
+    code: "x = 7\nif x > 10:\n    print(\"A\")\nelse:\n    print(\"B\")",
+    answers: [
+        "A",
+        "B",
+        "7",
+        "Ката"
+    ],
+    correct: 1,
+    explanation: "7 саны 10дон чоң эмес. Шарт False болгондуктан, else бөлүгү аткарылып, B чыгат."
+},
+
+{
+    question: "9. Төмөнкү программада кайсы билдирүү чыгат?",
+    code: "age = 12\nif age >= 18:\n    print(\"Чоң адам\")\nelse:\n    print(\"Бала\")",
+    answers: [
+        "Чоң адам",
+        "Бала",
+        "12",
+        "Эч нерсе чыкпайт"
+    ],
+    correct: 1,
+    explanation: "12 саны 18ден кичине. Демек, шарт туура эмес жана «Бала» билдирүүсү чыгат."
+},
+
+{
+    question: "10. Колдонуучу киргизген сан оң болсо «Оң», болбосо «Оң эмес» деп чыгаруу үчүн кайсы программа туура?",
+    code: "",
+    answers: [
+        "if n < 0:\n    print(\"Оң\")\nelse:\n    print(\"Оң эмес\")",
+        "if n > 0:\n    print(\"Оң\")\nelse:\n    print(\"Оң эмес\")",
+        "if n == 0:\n    print(\"Оң\")\nelse:\n    print(\"Оң эмес\")",
+        "if n >= 0:\n    print(\"Оң\")\nelse:\n    print(\"Оң эмес\")"
+    ],
+    correct: 1,
+    explanation: "Оң сандар нөлдөн чоң болот. n > 0 шарты оң санды текшерет. Нөл жана терс сандар үчүн else бөлүгү аткарылат."
+}
+
+];
+
+const levels = [
+  {name:"Жеңил", start:0, end:3, pass:20, description:"Шарттуу операторлордун негиздери"},
+  {name:"Орто", start:3, end:7, pass:30, description:"Шарттарды талдоо жана коддун жыйынтыгы"},
+  {name:"Татаал", start:7, end:10, pass:20, description:"Татаалыраак шарттарды колдонуу"}
+];
+let currentQuestion=0, score=0, correctAnswers=0, wrongAnswers=0, answered=false;
+let levelScore=0, timer=30, timerInterval=null;
+let wrongQuestionIndexes=[];
+let reviewMode=false, reviewPosition=0;
+const scoreElement=document.getElementById("score");
+const currentElement=document.getElementById("current");
+const progressElement=document.getElementById("progress");
+const questionNumberElement=document.getElementById("questionNumber");
+const questionElement=document.getElementById("question");
+const codeElement=document.getElementById("code");
+const answersElement=document.getElementById("answers");
+const feedbackElement=document.getElementById("feedback");
+const nextButton=document.getElementById("nextButton");
+const timerElement=document.getElementById("timer");
+const levelElement=document.getElementById("level");
+const timerBar=document.getElementById("timerBar");
+
+function currentLevelIndex() {
+  return levels.findIndex(l=>currentQuestion>=l.start && currentQuestion<l.end);
+}
+function stopTimer() { clearInterval(timerInterval); timerInterval=null; }
+function startTimer() {
+  stopTimer(); timer=30; updateTimer();
+  timerInterval=setInterval(()=>{
+    timer--; updateTimer();
+    if(timer<=0) { stopTimer(); finishByTimeout(); }
+  },1000);
+}
+function updateTimer() {
+  timerElement.textContent=timer+" сек";
+  timerBar.style.width=(timer/30*100)+"%";
+  timerBar.classList.toggle("urgent",timer<=10);
+}
+function showQuestion() {
+  answered=false;
+  const q=questions[currentQuestion], li=currentLevelIndex(), level=levels[li];
+  currentElement.textContent=(currentQuestion+1);
+  questionNumberElement.textContent=reviewMode?`Кайталоо ${reviewPosition+1} / ${wrongQuestionIndexes.length}`:`Тапшырма ${currentQuestion+1} / ${questions.length}`;
+  levelElement.textContent=`${level.name} деңгээл · ${level.description}`;
+  questionElement.textContent=q.question;
+  scoreElement.textContent=score;
+  progressElement.style.width=(currentQuestion/questions.length*100)+"%";
+  if(q.code) {codeElement.textContent=q.code;codeElement.classList.remove("hidden");}
+  else codeElement.classList.add("hidden");
+  answersElement.innerHTML="";
+  feedbackElement.className="feedback"; feedbackElement.style.display="none";
+  nextButton.style.display="none";
+  q.answers.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.className="answer";
+    button.textContent=String.fromCharCode(65+index)+") "+answer;
+    button.onclick=()=>checkAnswer(index,button,false);
+    answersElement.appendChild(button);
+  });
+  document.getElementById("offlineArt").innerHTML=`<svg viewBox="0 0 220 90" role="img" aria-label="Python кодун ойлонуп талдоо сүрөтү"><rect x="8" y="8" width="204" height="74" rx="14" fill="#eef2ff"/><path d="M35 30h52M35 43h82M35 56h38" stroke="#818cf8" stroke-width="5" stroke-linecap="round"/><circle cx="159" cy="45" r="22" fill="#c7d2fe"/><path d="M150 39h18M159 30v30" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/></svg>`;
+  startTimer();
+}
+function lockAnswers() { answersElement.querySelectorAll(".answer").forEach(b=>b.disabled=true); }
+function showFeedback(correct, text) {
+  feedbackElement.className="feedback "+(correct?"correct":"wrong");
+  feedbackElement.textContent=text;
+  feedbackElement.style.display="block";
+}
+function checkAnswer(selected,button,timeout) {
+  if(answered)return;
+  answered=true; stopTimer();
+  const q=questions[currentQuestion], buttons=answersElement.querySelectorAll(".answer");
+  lockAnswers();
+  if(!timeout && selected===q.correct) {
+    score+=10; levelScore+=10; correctAnswers++;
+    button.classList.add("correct");
+    showFeedback(true,"✅ Туура жооп! "+q.explanation);
+  } else {
+    wrongAnswers++;
+    if(!reviewMode && !wrongQuestionIndexes.includes(currentQuestion)) wrongQuestionIndexes.push(currentQuestion);
+    if(!timeout) button.classList.add("wrong");
+    buttons[q.correct].classList.add("correct");
+    showFeedback(false,(timeout?"⏰ Убакыт бүттү. ":"Туура жооп: ")+q.answers[q.correct]+". "+q.explanation);
+  }
+  scoreElement.textContent=score;
+  progressElement.style.width=((currentQuestion+1)/questions.length*100)+"%";
+  nextButton.style.display="inline-block";
+  nextButton.textContent=reviewMode?(reviewPosition===wrongQuestionIndexes.length-1?"Кайталоону бүтүрүү":"Кийинки ката →"):(currentQuestion===questions.length-1?"Жыйынтыкты көрүү":"Кийинки тапшырма →");
+}
+function finishByTimeout() { checkAnswer(-1,null,true); }
+nextButton.onclick=()=>{
+  if(reviewMode) {
+    if(reviewPosition<wrongQuestionIndexes.length-1) { reviewPosition++; currentQuestion=wrongQuestionIndexes[reviewPosition]; showQuestion(); }
+    else { reviewMode=false; showResult(); }
+    return;
+  }
+  const li=currentLevelIndex(), level=levels[li];
+  if(currentQuestion===level.end-1 && li<levels.length-1) {
+    if(levelScore<level.pass) {
+      showFeedback(false,`Бул деңгээлден өтүү үчүн ${level.pass} упай керек. Бул жолу ${levelScore} упай топтодуң. Деңгээлди кайра баштайбыз.`);
+      currentQuestion=level.start; levelScore=0; nextButton.style.display="none";
+      setTimeout(showQuestion,1800); return;
+    }
+    levelScore=0;
+  }
+  if(currentQuestion<questions.length-1) {currentQuestion++;showQuestion();}
+  else showResult();
+};
+function showResult() {
+  stopTimer();
+  document.getElementById("game").style.display="none";
+  document.getElementById("result").style.display="block";
+  document.getElementById("finalScore").textContent=score;
+  document.getElementById("correctCount").textContent=correctAnswers;
+  document.getElementById("wrongCount").textContent=wrongAnswers;
+  const reviewButton=document.getElementById("reviewButton");
+  reviewButton.style.display=wrongQuestionIndexes.length?"inline-block":"none";
+  document.getElementById("resultMessage").textContent=score>=80?"🌟 Абдан жакшы! Сен теманы мыкты өздөштүрдүң.":score>=50?"👍 Жакшы аракет! Тапшырмаларды кайра карап чык.":"💪 Кайталап окуп, кайра аракет кыл!";
+}
+function startWrongReview() {
+  if(!wrongQuestionIndexes.length) return;
+  reviewMode=true; reviewPosition=0; currentQuestion=wrongQuestionIndexes[0];
+  document.getElementById("result").style.display="none";
+  document.getElementById("game").style.display="block";
+  showQuestion();
+}
+function restartGame() {
+  stopTimer();currentQuestion=0;score=0;correctAnswers=0;wrongAnswers=0;levelScore=0;wrongQuestionIndexes=[];reviewMode=false;reviewPosition=0;
+  document.getElementById("game").style.display="block";
+  document.getElementById("result").style.display="none";
+  showQuestion();
+}
+showQuestion();
+
+</script>
+
+
+</body>
+</html>
