@@ -363,7 +363,7 @@ document.getElementById("meterBtn").addEventListener("click",function(){
  out.textContent="Сарпталган энергия: "+e.toFixed(2)+" kWh · Шарттуу сумма: "+c.toFixed(2)+" сом.";
 });
 document.getElementById("checkQuiz").addEventListener("click",function(){
- const key=["b","a","a","b","c","b","b","a"];let score=0,answered=0;
+ const key=["b","a","a","b","a","b","b","a"];let score=0,answered=0;
  key.forEach((ans,i)=>{const sel=document.querySelector('input[name="q'+(i+1)+'"]:checked');if(sel){answered++;if(sel.value===ans)score++}});
  const out=document.getElementById("quizResult");out.style.display="block";
  if(answered<key.length){out.textContent="Суроолордун баарына жооп бериңиз. Азырынча "+answered+" / 8 жооп берилди."}
