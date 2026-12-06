@@ -131,8 +131,17 @@ function show(i){[...nav.children].forEach((b,j)=>b.classList.toggle('active',i=
 function gameCheck(i){let v=document.querySelector('input[name="g'+i+'"]:checked'),f=document.getElementById('gf'+i);if(!v){f.innerHTML='<span class="bad">Алгач жоопту танда.</span>';return}let l=L[i];f.innerHTML=Number(v.value)===l.c?'<span class="good">✅ Туура!</span> '+l.w:'<span class="bad">Дагы бир жолу ойлон.</span> '+l.w}
 L.forEach((l,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+l.t.split(' ').slice(0,3).join(' ');b.onclick=()=>show(i);nav.appendChild(b)});show(0);
 function renderQuiz(){document.getElementById('quiz').innerHTML=Q.map((q,i)=>'<div class="question"><p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+ 'ABCD'[j]+'. '+a+'</label>').join('')+'<div class="muted" id="ans'+i+'"></div></div>').join('')}
-const SHEETS_WEB_APP_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const GOOGLE_FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScFHeAXSwo_AtLhicgzMMEMnvs3V5iWQ5TjEfKaF_TnNDexug/formResponse";
+const FORM_ENTRY_IDS = {
+ studentName: "entry.1482246035",
+ studentClass: "entry.207636198",
+ correct: "entry.1382481011",
+ total: "entry.915336423",
+ percent: "entry.1077981307",
+ unanswered: "entry.414658999"
+};
 let lastTestResult = null;
+
 function grade(){
  let score=0,miss=0;
  Q.forEach((q,i)=>{
@@ -147,32 +156,38 @@ function grade(){
  document.getElementById('result').innerHTML='<div class="panel"><h3>Жыйынтык: '+score+' / '+Q.length+' ('+pct+'%)</h3><div class="meter"><div style="width:'+pct+'%"></div></div><b>'+msg+'</b><p class="muted">Жооп берилбей калган суроолор: '+miss+'.</p><button class="btn primary" onclick="sendResult()">📤 Мугалимге жыйынтыкты жөнөтүү</button><div id="sendStatus" class="muted" style="margin-top:10px"></div></div>';
  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
 }
+
 async function sendResult(){
  const status=document.getElementById('sendStatus');
  const name=document.getElementById('studentName').value.trim();
  const studentClass=document.getElementById('studentClass').value.trim();
  if(!lastTestResult){status.innerHTML='<span class="bad">Адегенде тестти текшер.</span>';return;}
  if(name.length<3 || !studentClass){status.innerHTML='<span class="bad">Аты-жөнүңдү жана классыңды толтур.</span>';return;}
- if(SHEETS_WEB_APP_URL.includes('PASTE_GOOGLE') || !SHEETS_WEB_APP_URL.startsWith('https://script.google.com/')){
-  status.innerHTML='<span class="bad">Google Sheets жөнөтүүсү азырынча иштетилген жок. Мугалим коопсуз Google Form кабыл алуу формасын даярдагандан кийин туташтырылат.</span>';return;
- }
- const payload={
-  studentName:name.slice(0,100),studentClass:studentClass.slice(0,20),
-  course:'8-класс · Инженердик технологиялар',
-  testTitle:'50 суроолук жыйынтык тест',
-  score:lastTestResult.score,total:lastTestResult.total,
-  percent:lastTestResult.percent,unanswered:lastTestResult.unanswered
- };
- status.textContent='Жөнөтүлүүдө…';
+
+ const fields = new URLSearchParams();
+ fields.set(FORM_ENTRY_IDS.studentName, name.slice(0,100));
+ fields.set(FORM_ENTRY_IDS.studentClass, studentClass.slice(0,20));
+ fields.set(FORM_ENTRY_IDS.correct, String(lastTestResult.score));
+ fields.set(FORM_ENTRY_IDS.total, String(lastTestResult.total));
+ fields.set(FORM_ENTRY_IDS.percent, String(lastTestResult.percent));
+ fields.set(FORM_ENTRY_IDS.unanswered, String(lastTestResult.unanswered));
+
+ const button = status.parentElement.querySelector('button');
+ if(button){button.disabled=true;button.textContent='Жөнөтүлүүдө…';}
+ status.textContent='Google Form'+'га жөнөтүлүүдө…';
  try{
-  await fetch(SHEETS_WEB_APP_URL,{
-   method:'POST',mode:'no-cors',credentials:'omit',
-   headers:{'Content-Type':'text/plain;charset=UTF-8'},
-   body:JSON.stringify(payload)
+  await fetch(GOOGLE_FORM_RESPONSE_URL,{
+   method:'POST',
+   mode:'no-cors',
+   credentials:'omit',
+   headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+   body:fields.toString()
   });
-  status.textContent='Жөнөтүү өтүнүчү жөнөтүлдү. Коопсуз браузер режими сервердин жообун көрсөтпөйт; мугалим Google Sheets таблицасында жаңы сап пайда болгонун текшерет.';
+  status.innerHTML='<span class="good">Жөнөтүү өтүнүчү берилди.</span> Мугалим Google Sheets таблицасын ачып, жаңы сап түшкөнүн текшерет. Браузер Google Form жооп барагын окуй албагандыктан, таблицадан текшерүү зарыл.';
+  if(button) button.textContent='Жөнөтүлдү';
  }catch(err){
-  status.innerHTML='<span class="bad">Жөнөтүү ишке ашкан жок. Интернет байланышын текшерип, кайра аракет кыл.</span>';
+  status.innerHTML='<span class="bad">Жөнөтүү ишке ашкан жок. Интернетти текшерип, кайра аракет кылыңыз.</span>';
+  if(button){button.disabled=false;button.textContent='📤 Мугалимге жыйынтыкты жөнөтүү';}
  }
 }
 function resetQuiz(){lastTestResult=null;renderQuiz();document.getElementById('result').innerHTML='';document.getElementById('sendStatus')?.replaceChildren();}renderQuiz();
