@@ -94,7 +94,7 @@ function doGet() {
 }
 
 function cleanText_(value, maxLength) {
-  return String(value == null ? '' : value).replace(/[<>\\r\\n]/g, ' ').trim().slice(0, maxLength);
+  return String(value == null ? '' : value).replace(/[<>\r\n]/g, ' ').trim().slice(0, maxLength);
 }
 
 /** Google Sheets формула катары чечмелеп кетпеши үчүн текстти коопсуз кылат. */
