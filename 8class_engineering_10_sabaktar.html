@@ -36,7 +36,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}.toplink
 <div class="note"><b>Колдонуу тартиби:</b> сабакты танда → түшүндүрмөнү оку → Python/Scratch мисалын талда → көнүгүүнү аткар → оюнду ойно. «Үй тесттери» бөлүмүндө 50 суроо бар. Бул баракты үйдөн да ачып, тест тапшырууга болот.</div>
 <div class="tabs"><button class="tab active" onclick="section('lessons',this)">📘 Сабактар</button><button class="tab" onclick="section('tests',this)">🏠 Үй тесттери</button><button class="tab" onclick="section('plan',this)">🗓️ 20 сааттык план</button></div>
 <section id="lessons"><div class="lesson-nav" id="nav"></div><div id="lesson"></div></section>
-<section id="tests" class="hidden"><div class="panel"><h2>Үйдөн аткаруучу тест</h2><p class="muted">Ар бир темадан 5 суроо, жалпы 50 суроо. Ар бир туура жооп — 1 упай. Тапшыргандан кийин туура жооптор жана жыйынтык көрсөтүлөт.</p><div class="callout"><b>Кеңеш:</b> жоопторду карабай өзүң аткар. Ката кеткен тема боюнча сабакты кайра оку.</div><div id="quiz"></div><button class="btn primary" onclick="grade()">Тестти текшер</button> <button class="btn" onclick="resetQuiz()">Кайра баштоо</button><div id="result"></div></div></section>
+<section id="tests" class="hidden"><div class="panel"><h2>Үйдөн аткаруучу тест</h2><p class="muted">Ар бир темадан 5 суроо, жалпы 50 суроо. Ар бир туура жооп — 1 упай. Тапшыргандан кийин туура жооптор жана жыйынтык көрсөтүлөт.</p><div class="callout"><b>Кеңеш:</b> жоопторду карабай өзүң аткар. Ката кеткен тема боюнча сабакты кайра оку.</div><div class="callout"><b>Окуучунун маалыматы:</b> тесттин жыйынтыгын мугалимдин таблицасына жөнөтүү үчүн аты-жөнүңдү жана классыңды туура жаз.</div>
+<div class="grid" style="margin:14px 0">
+<label class="card"><b>Окуучунун аты-жөнү *</b><input id="studentName" type="text" maxlength="100" placeholder="Аты-жөнүңдү жаз" required style="display:block;width:100%;padding:10px;margin-top:7px;border:1px solid #cbd6e2;border-radius:8px;font:inherit"></label>
+<label class="card"><b>Классы *</b><input id="studentClass" type="text" maxlength="20" value="8-класс" required style="display:block;width:100%;padding:10px;margin-top:7px;border:1px solid #cbd6e2;border-radius:8px;font:inherit"></label>
+</div>
+<div class="callout warn" id="sheetStatus">Мугалимдин Google Sheets таблицасына туташтыруу акыркы кадамда бүткөрүлөт. Азырынча тестти ушул жерден текшерүүгө болот.</div>
+<div id="quiz"></div><button class="btn primary" onclick="grade()">Тестти текшер</button> <button class="btn" onclick="resetQuiz()">Кайра баштоо</button><div id="result"></div></div></section>
 <section id="plan" class="hidden"><div class="panel"><h2>Календардык-тематикалык план</h2>
 <table><tr><th>№</th><th>Тема</th><th>Саат</th><th>Практикалык иш</th></tr>
 <tr><td>1</td><td>Алгоритмдердин түрлөрү</td><td>2</td><td>Күнүмдүк иштин алгоритмин аныктоо</td></tr>
@@ -125,6 +131,49 @@ function show(i){[...nav.children].forEach((b,j)=>b.classList.toggle('active',i=
 function gameCheck(i){let v=document.querySelector('input[name="g'+i+'"]:checked'),f=document.getElementById('gf'+i);if(!v){f.innerHTML='<span class="bad">Алгач жоопту танда.</span>';return}let l=L[i];f.innerHTML=Number(v.value)===l.c?'<span class="good">✅ Туура!</span> '+l.w:'<span class="bad">Дагы бир жолу ойлон.</span> '+l.w}
 L.forEach((l,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+l.t.split(' ').slice(0,3).join(' ');b.onclick=()=>show(i);nav.appendChild(b)});show(0);
 function renderQuiz(){document.getElementById('quiz').innerHTML=Q.map((q,i)=>'<div class="question"><p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+ 'ABCD'[j]+'. '+a+'</label>').join('')+'<div class="muted" id="ans'+i+'"></div></div>').join('')}
-function grade(){let score=0,miss=0;Q.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked'),d=document.getElementById('ans'+i);if(!v){miss++;d.innerHTML='<span class="bad">Жооп тандалган жок.</span>'}else if(+v.value===q[2]){score++;d.innerHTML='<span class="good">Туура.</span>'}else{d.innerHTML='<span class="bad">Туура эмес.</span> Туура жооп: '+'ABCD'[q[2]]+'. '+q[1][q[2]]}});let pct=Math.round(score/Q.length*100),msg=pct>=90?'Азамат! Темаларды мыкты өздөштүрдүң.':pct>=75?'Жакшы! Ката кеткен темаларды кайтала.':pct>=50?'Орточо. Сабактарды кайра карап чык.':'Дагы машыгуу керек. Түшүндүрмөлөрдү окуп, тестти кайра тапшыр.';document.getElementById('result').innerHTML='<div class="panel"><h3>Жыйынтык: '+score+' / '+Q.length+' ('+pct+'%)</h3><div class="meter"><div style="width:'+pct+'%"></div></div><b>'+msg+'</b><p class="muted">Жооп берилбеген суроолор: '+miss+'.</p></div>';document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'})}
-function resetQuiz(){renderQuiz();document.getElementById('result').innerHTML=''}renderQuiz();
+const SHEETS_WEB_APP_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+let lastTestResult = null;
+function grade(){
+ let score=0,miss=0;
+ Q.forEach((q,i)=>{
+  let v=document.querySelector('input[name="q'+i+'"]:checked'),d=document.getElementById('ans'+i);
+  if(!v){miss++;d.innerHTML='<span class="bad">Жооп тандалган жок.</span>'}
+  else if(+v.value===q[2]){score++;d.innerHTML='<span class="good">Туура.</span>'}
+  else{d.innerHTML='<span class="bad">Туура эмес.</span> Туура жооп: '+'ABCD'[q[2]]+'. '+q[1][q[2]]}
+ });
+ let pct=Math.round(score/Q.length*100);
+ let msg=pct>=90?'Азамат! Темаларды мыкты өздөштүрдүң.':pct>=75?'Жакшы! Ката кеткен темаларды кайтала.':pct>=50?'Орточо. Сабактарды кайра карап чык.':'Дагы машыгуу керек. Түшүндүрмөлөрдү окуп, тестти кайра тапшыр.';
+ lastTestResult={score:score,total:Q.length,percent:pct,unanswered:miss};
+ document.getElementById('result').innerHTML='<div class="panel"><h3>Жыйынтык: '+score+' / '+Q.length+' ('+pct+'%)</h3><div class="meter"><div style="width:'+pct+'%"></div></div><b>'+msg+'</b><p class="muted">Жооп берилбей калган суроолор: '+miss+'.</p><button class="btn primary" onclick="sendResult()">📤 Мугалимге жыйынтыкты жөнөтүү</button><div id="sendStatus" class="muted" style="margin-top:10px"></div></div>';
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function sendResult(){
+ const status=document.getElementById('sendStatus');
+ const name=document.getElementById('studentName').value.trim();
+ const studentClass=document.getElementById('studentClass').value.trim();
+ if(!lastTestResult){status.innerHTML='<span class="bad">Адегенде тестти текшер.</span>';return;}
+ if(name.length<3 || !studentClass){status.innerHTML='<span class="bad">Аты-жөнүңдү жана классыңды толтур.</span>';return;}
+ if(SHEETS_WEB_APP_URL.includes('PASTE_GOOGLE') || !SHEETS_WEB_APP_URL.startsWith('https://script.google.com/')){
+  status.innerHTML='<span class="bad">Google Sheets байланышы али кошула элек. Мугалим таблицанын шилтемесин бергенден кийин туташтырылат.</span>';return;
+ }
+ const payload={
+  studentName:name.slice(0,100),studentClass:studentClass.slice(0,20),
+  course:'8-класс · Инженердик технологиялар',
+  testTitle:'50 суроолук жыйынтык тест',
+  score:lastTestResult.score,total:lastTestResult.total,
+  percent:lastTestResult.percent,unanswered:lastTestResult.unanswered
+ };
+ status.textContent='Жөнөтүлүүдө…';
+ try{
+  await fetch(SHEETS_WEB_APP_URL,{
+   method:'POST',mode:'no-cors',credentials:'omit',
+   headers:{'Content-Type':'text/plain;charset=UTF-8'},
+   body:JSON.stringify(payload)
+  });
+  status.textContent='Жөнөтүү өтүнүчү жөнөтүлдү. Google Apps Script жоопту браузерде көрсөтпөгөндүктөн, мугалим таблицадан жаңы сапты текшериши керек.';
+ }catch(err){
+  status.innerHTML='<span class="bad">Жөнөтүү ишке ашкан жок. Интернет байланышын текшерип, кайра аракет кыл.</span>';
+ }
+}
+function resetQuiz(){lastTestResult=null;renderQuiz();document.getElementById('result').innerHTML='';document.getElementById('sendStatus')?.replaceChildren();}renderQuiz();
 </script></body></html>
