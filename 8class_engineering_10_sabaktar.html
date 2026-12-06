@@ -131,7 +131,7 @@ function show(i){[...nav.children].forEach((b,j)=>b.classList.toggle('active',i=
 function gameCheck(i){let v=document.querySelector('input[name="g'+i+'"]:checked'),f=document.getElementById('gf'+i);if(!v){f.innerHTML='<span class="bad">Алгач жоопту танда.</span>';return}let l=L[i];f.innerHTML=Number(v.value)===l.c?'<span class="good">✅ Туура!</span> '+l.w:'<span class="bad">Дагы бир жолу ойлон.</span> '+l.w}
 L.forEach((l,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+l.t.split(' ').slice(0,3).join(' ');b.onclick=()=>show(i);nav.appendChild(b)});show(0);
 function renderQuiz(){document.getElementById('quiz').innerHTML=Q.map((q,i)=>'<div class="question"><p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+ 'ABCD'[j]+'. '+a+'</label>').join('')+'<div class="muted" id="ans'+i+'"></div></div>').join('')}
-const SHEETS_WEB_APP_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwiNqm16q9clAHpZQ0n497J_3SpiT7HTVtjR43JUvjIY3_gdJ_a-qBNUbV1mlS15mTO/exec";
 let lastTestResult = null;
 function grade(){
  let score=0,miss=0;
@@ -170,7 +170,7 @@ async function sendResult(){
    headers:{'Content-Type':'text/plain;charset=UTF-8'},
    body:JSON.stringify(payload)
   });
-  status.textContent='Жөнөтүү өтүнүчү жөнөтүлдү. Google Apps Script жоопту браузерде көрсөтпөгөндүктөн, мугалим таблицадан жаңы сапты текшериши керек.';
+  status.textContent='Жөнөтүү өтүнүчү жөнөтүлдү. Коопсуз браузер режими сервердин жообун көрсөтпөйт; мугалим Google Sheets таблицасында жаңы сап пайда болгонун текшерет.';
  }catch(err){
   status.innerHTML='<span class="bad">Жөнөтүү ишке ашкан жок. Интернет байланышын текшерип, кайра аракет кыл.</span>';
  }
