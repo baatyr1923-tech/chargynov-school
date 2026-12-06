@@ -157,38 +157,65 @@ function grade(){
  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
-async function sendResult(){
+function sendResult(){
  const status=document.getElementById('sendStatus');
  const name=document.getElementById('studentName').value.trim();
  const studentClass=document.getElementById('studentClass').value.trim();
  if(!lastTestResult){status.innerHTML='<span class="bad">Адегенде тестти текшер.</span>';return;}
  if(name.length<3 || !studentClass){status.innerHTML='<span class="bad">Аты-жөнүңдү жана классыңды толтур.</span>';return;}
 
- const fields = new URLSearchParams();
- fields.set(FORM_ENTRY_IDS.studentName, name.slice(0,100));
- fields.set(FORM_ENTRY_IDS.studentClass, studentClass.slice(0,20));
- fields.set(FORM_ENTRY_IDS.correct, String(lastTestResult.score));
- fields.set(FORM_ENTRY_IDS.total, String(lastTestResult.total));
- fields.set(FORM_ENTRY_IDS.percent, String(lastTestResult.percent));
- fields.set(FORM_ENTRY_IDS.unanswered, String(lastTestResult.unanswered));
-
- const button = status.parentElement.querySelector('button');
+ const button=status.parentElement.querySelector('button');
  if(button){button.disabled=true;button.textContent='Жөнөтүлүүдө…';}
+
+ // Google Forms башка сайттан fetch/CORS жооп бербегендиктен,
+ // кадимки HTML form POST'ту жашыруун iframe'ге жөнөтөбүз.
+ let frame=document.getElementById('google-form-submit-frame');
+ if(!frame){
+  frame=document.createElement('iframe');
+  frame.id='google-form-submit-frame';
+  frame.name='google-form-submit-frame';
+  frame.title='Google Forms submission';
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:absolute;left:-10000px;top:-10000px;width:1px;height:1px;border:0;opacity:0.01;';
+  document.body.appendChild(frame);
+ }
+
+ const form=document.createElement('form');
+ form.method='POST';
+ form.action=GOOGLE_FORM_RESPONSE_URL;
+ form.target='google-form-submit-frame';
+ form.acceptCharset='UTF-8';
+ form.style.display='none';
+
+ const values={
+  [FORM_ENTRY_IDS.studentName]:name.slice(0,100),
+  [FORM_ENTRY_IDS.studentClass]:studentClass.slice(0,20),
+  [FORM_ENTRY_IDS.correct]:String(lastTestResult.score),
+  [FORM_ENTRY_IDS.total]:String(lastTestResult.total),
+  [FORM_ENTRY_IDS.percent]:String(lastTestResult.percent),
+  [FORM_ENTRY_IDS.unanswered]:String(lastTestResult.unanswered)
+ };
+ Object.entries(values).forEach(([key,value])=>{
+  const input=document.createElement('input');
+  input.type='hidden';
+  input.name=key;
+  input.value=value;
+  form.appendChild(input);
+ });
+ document.body.appendChild(form);
+
  status.textContent='Google Form'+'га жөнөтүлүүдө…';
  try{
-  await fetch(GOOGLE_FORM_RESPONSE_URL,{
-   method:'POST',
-   mode:'no-cors',
-   credentials:'omit',
-   headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-   body:fields.toString()
-  });
-  status.innerHTML='<span class="good">Жөнөтүү өтүнүчү берилди.</span> Мугалим Google Sheets таблицасын ачып, жаңы сап түшкөнүн текшерет. Браузер Google Form жооп барагын окуй албагандыктан, таблицадан текшерүү зарыл.';
-  if(button) button.textContent='Жөнөтүлдү';
+  form.submit();
+  status.innerHTML='<span class="good">Жөнөтүү формасына тапшырылды.</span> Бир аздан кийин мугалим Google Sheets'+'теги «Ответы на форму (1)» барагын жаңыртып текшерсин. Браузер Google'+'дун ички жообун окуй албагандыктан, сакталганын таблицадан ырастоо керек.';
+  if(button){button.textContent='Кайра жөнөтүү';button.disabled=false;}
  }catch(err){
   status.innerHTML='<span class="bad">Жөнөтүү ишке ашкан жок. Интернетти текшерип, кайра аракет кылыңыз.</span>';
   if(button){button.disabled=false;button.textContent='📤 Мугалимге жыйынтыкты жөнөтүү';}
+ }finally{
+  setTimeout(()=>form.remove(),10000);
  }
 }
+
 function resetQuiz(){lastTestResult=null;renderQuiz();document.getElementById('result').innerHTML='';document.getElementById('sendStatus')?.replaceChildren();}renderQuiz();
 </script></body></html>
