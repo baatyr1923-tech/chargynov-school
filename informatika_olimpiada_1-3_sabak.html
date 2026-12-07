@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Информатика олимпиадасына даярдык — 1–3-сабак</title>
+<style>
+:root{--blue:#245eab;--pale:#e8f1ff;--ink:#172033;--muted:#5b6577;--line:#d9e0ea;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#173d70;color:white;padding:24px 18px}header h1{margin:0 0 6px;font-size:clamp(1.4rem,4vw,2rem)}header p{margin:0;color:#e2edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;position:sticky;top:0;background:#ffffffed;border-bottom:1px solid var(--line);z-index:2}
+nav button,.btn{border:1px solid #b8c8dc;border-radius:9px;padding:9px 13px;background:white;color:var(--ink);cursor:pointer;font:inherit}
+nav button.active,.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+main{max-width:980px;margin:auto;padding:18px}
+.lesson{display:none}.lesson.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #17203308}
+h2{margin-top:0;color:#173d70}h3{margin-bottom:8px}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:#101827;color:#e8f1ff;padding:14px;border-radius:10px;overflow:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#edf3fb}
+.small{color:var(--muted);font-size:.92rem}.digits{display:flex;justify-content:center;gap:8px;margin:15px}.digit{font-size:2rem;font-weight:700;background:#e8f1ff;border-radius:10px;padding:8px 17px;transition:transform .25s,background .25s}.digit.hot{background:#ffe3bf;transform:translateY(-5px)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.status{background:#edf3fb;border-radius:10px;padding:12px;margin-top:10px}
+.quiz label{display:block;padding:6px 0;cursor:pointer}.result{font-weight:650;margin-top:10px}
+input[type=number],input[type=text]{padding:9px;border:1px solid #b8c8dc;border-radius:8px;font:inherit;max-width:180px}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media print{nav,.controls,.quiz button{display:none}.lesson{display:block!important}.card{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><h1>Информатика олимпиадасына даярдык</h1><p>Python • Көрсөтмөлүү түшүндүрмө • Практика • Оффлайн материал</p></header>
+<nav aria-label="Сабактар">
+<button class="active" data-target="l1">1-сабак</button><button data-target="l2">2-сабак</button><button data-target="l3">3-сабак</button>
+</nav>
+<main>
+<section class="lesson active" id="l1">
+<div class="card"><h2>1-сабак. Сандардын цифралары менен иштөө</h2><p><b>Максат:</b> <code>%</code> жана <code>//</code> амалдары аркылуу цифраларды бөлүп алуу, цифралардын суммасын эсептөө.</p>
+<table><tr><th>Амал</th><th>Мааниси</th><th>Мисал</th></tr><tr><td><code>%</code></td><td>Бөлгөндөгү калдык</td><td><code>347 % 10 = 7</code></td></tr><tr><td><code>//</code></td><td>Бүтүн бөлүндү</td><td><code>347 // 10 = 34</code></td></tr></table>
+<p>Санды 10го бөлгөндө <code>% 10</code> акыркы цифраны берет, <code>// 10</code> акыркы цифраны алып салат.</p></div>
+<div class="card"><h3>Кадамдык көрсөтмө: 347 саны</h3><div class="digits" id="digits1"><span class="digit">3</span><span class="digit">4</span><span class="digit hot">7</span></div>
+<div class="status" id="step1">Башында n=347, сумма s=0.</div><div class="controls"><button class="btn primary" onclick="stepDigit()">Кийинки кадам</button><button class="btn" onclick="resetDigit()">Кайра баштоо</button></div>
+<p class="small">Ар бир басканда акыркы цифра алынат, суммага кошулат жана сан кыскарат.</p></div>
+<div class="card"><h3>Python программасы</h3><pre>n = 347
+s = 0
+while n > 0:
+    s += n % 10
+    n //= 10
+print(s)  # 14</pre>
+<h3>Практика</h3><ol><li>582 санынын цифраларынын суммасын тап.</li><li>5832 саны канча цифрадан турат?</li><li>5832 санын тескери жаз.</li></ol><details><summary>Жоопторду көрсөтүү</summary><p>1) 15 &nbsp; 2) 4 &nbsp; 3) 2385</p></details></div>
+</section>
+<section class="lesson" id="l2">
+<div class="card"><h2>2-сабак. <code>while</code> цикли</h2><p><code>while</code> — шарт туура болуп турганда командаларды кайталап аткарат. Циклдин ичинде шартка таасир эткен өзгөрмө өзгөрүшү керек.</p>
+<pre>n = 5
+while n > 0:
+    print(n)
+    n -= 1
+print("Бүттү!")</pre></div>
+<div class="card"><h3>Циклдин кадамдарын көр</h3><div class="digits"><span class="digit" id="countNum">5</span></div><div class="status" id="countStatus">Баштапкы n=5. Шарт 5 > 0 — туура.</div><p>Экранга чыккан сандар: <b id="countOut">—</b></p><div class="controls"><button class="btn primary" onclick="nextCount()">Кийинки</button><button class="btn" onclick="resetCount()">Кайра баштоо</button></div></div>
+<div class="card"><h3>Олимпиадалык мисал: цифралардын көбөйтүндүсү</h3><pre>n = int(input())
+p = 1
+while n > 0:
+    digit = n % 10
+    p *= digit
+    n //= 10
+print(p)</pre><p>Киргизүү <code>234</code> болсо, жооп <code>24</code>. Эскертүү: киргизилген сан 0 болсо, өзүнчө текшерүү талап кылынат.</p>
+<h3>Практика</h3><ol><li>1ден n ге чейинки сандардын суммасын тап (n=5).</li><li>234 санынын цифраларынын көбөйтүндүсүн тап.</li><li>5832 санынын цифраларынын санын тап.</li></ol><details><summary>Жооптор</summary><p>1) 15 &nbsp; 2) 24 &nbsp; 3) 4</p></details></div>
+</section>
+<section class="lesson" id="l3">
+<div class="card"><h2>3-сабак. Шарттар жана циклдер</h2><p><code>if</code> шартты текшерет. Шарт туура болсо бир блок, болбосо <code>else</code> блогу аткарылат.</p>
+<pre>n = 7
+if n % 2 == 0:
+    print("Жуп сан")
+else:
+    print("Так сан")</pre></div>
+<div class="card"><h3>Мисал: эң чоң цифраны табуу</h3><pre>n = int(input())
+mx = 0
+while n > 0:
+    digit = n % 10
+    if digit > mx:
+        mx = digit
+    n //= 10
+print(mx)</pre><p>Киргизүү <code>5832</code> → жооп <code>8</code>.</p>
+<table><tr><th>n</th><th>digit</th><th>mx</th></tr><tr><td>5832</td><td>2</td><td>2</td></tr><tr><td>583</td><td>3</td><td>3</td></tr><tr><td>58</td><td>8</td><td>8</td></tr><tr><td>5</td><td>5</td><td>8</td></tr></table></div>
+<div class="card"><h3>Практикалык тапшырмалар</h3><ol><li>5824 санында канча жуп цифра бар?</li><li>55235 санында 5 цифрасы канча жолу кездешет?</li><li>Сан палиндромбу? Мисалы, 1221 — ооба; 1234 — жок.</li></ol><details><summary>Жооптор</summary><p>1) 3 &nbsp; 2) 3 &nbsp; 3) 1221 — палиндром, 1234 — эмес.</p></details></div>
+<div class="card quiz"><h3>Тез текшерүү</h3><p>Бул программа эмнени чыгарат?</p><pre>n = 123
+s = 0
+while n > 0:
+    s += n % 10
+    n //= 10
+print(s)</pre>
+<label><input type="radio" name="q3" value="5"> 5</label><label><input type="radio" name="q3" value="6"> 6</label><label><input type="radio" name="q3" value="123"> 123</label><label><input type="radio" name="q3" value="0"> 0</label>
+<button class="btn primary" onclick="checkQuiz()">Жоопту текшерүү</button><div class="result" id="quizResult"></div></div>
+</section>
+<div class="card"><h3>Окуучулар үчүн чакан мелдеш</h3><p>Үч окуучу өз алдынча тапшырма чыгарат. Ар бир туура программага 2 упай, алгоритмин түшүндүргөнү үчүн 1 упай бериңиз. Кааласаңыз, баракты басып чыгарып колдонсоңуз болот.</p><button class="btn" onclick="window.print()">Басып чыгаруу</button></div>
+</main><footer>Бул файл интернетсиз иштейт. Браузерде ачып, сабактарды тандаңыз.</footer>
+<script>
+let digitN=347,digitSum=0,digitStep=0;
+function renderDigit(){let el=document.getElementById('step1');if(digitN===0){el.textContent='Цикл аяктады. Цифралардын суммасы: '+digitSum+'.';document.querySelector('#digits1').innerHTML='<span class="digit">'+digitSum+'</span>';return}
+let d=digitN%10;el.textContent='n='+digitN+'; акыркы цифра '+d+'; сумма '+digitSum+' + '+d+' = '+(digitSum+d)+'. Кийин n='+Math.floor(digitN/10)+'.';
+document.querySelector('#digits1').innerHTML=String(digitN).split('').map((x,i)=>'<span class="digit '+(i===String(digitN).length-1?'hot':'')+'">'+x+'</span>').join('');
+}
+function stepDigit(){if(digitN===0)return;digitSum+=digitN%10;digitN=Math.floor(digitN/10);digitStep++;renderDigit()}
+function resetDigit(){digitN=347;digitSum=0;digitStep=0;renderDigit()}
+let count=5,out=[];
+function nextCount(){if(count<=0)return;out.push(count);count--;document.getElementById('countNum').textContent=count;document.getElementById('countOut').textContent=out.join(', ');document.getElementById('countStatus').textContent=count>0?'n азайды. Шарт '+count+' > 0 — туура.':'n=0. Шарт жалган, цикл токтойт.'}
+function resetCount(){count=5;out=[];document.getElementById('countNum').textContent=5;document.getElementById('countOut').textContent='—';document.getElementById('countStatus').textContent='Баштапкы n=5. Шарт 5 > 0 — туура.'}
+function checkQuiz(){let a=document.querySelector('input[name="q3"]:checked');let r=document.getElementById('quizResult');if(!a){r.textContent='Адегенде жоопту тандаңыз.';return}r.textContent=a.value==='6'?'Туура! 1 + 2 + 3 = 6.':'Туура жооп — 6. Цифралар кошулат.'}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).classList.add('active')}));
+</script>
+</body></html>

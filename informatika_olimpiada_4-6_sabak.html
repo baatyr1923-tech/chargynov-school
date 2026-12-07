@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Информатика олимпиадасына даярдык — 4–6-сабак</title>
+<style>
+:root{--blue:#245eab;--ink:#172033;--muted:#5b6577;--line:#d9e0ea;--bg:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#173d70;color:white;padding:24px 18px}header h1{margin:0 0 6px;font-size:clamp(1.4rem,4vw,2rem)}header p{margin:0;color:#e2edff}nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;position:sticky;top:0;background:#ffffffed;border-bottom:1px solid var(--line);z-index:2}button,.btn{border:1px solid #b8c8dc;border-radius:9px;padding:9px 13px;background:white;color:var(--ink);cursor:pointer;font:inherit}nav button.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}main{max-width:980px;margin:auto;padding:18px}.lesson{display:none}.lesson.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #17203308}h2{margin-top:0;color:#173d70}h3{margin-bottom:8px}pre{background:#101827;color:#e8f1ff;padding:14px;border-radius:10px;overflow:auto}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#edf3fb}.small{color:var(--muted);font-size:.92rem}.status{background:#edf3fb;border-radius:10px;padding:12px;margin:10px 0}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.result{font-weight:650;margin-top:10px}.digit{display:inline-block;font-size:1.6rem;font-weight:700;background:#e8f1ff;border-radius:9px;padding:5px 12px;margin:3px;transition:.2s}.digit.hot{background:#ffe3bf;transform:translateY(-4px)}label{display:block;padding:5px 0}input{font:inherit}footer{text-align:center;color:var(--muted);padding:25px}@media print{nav,.controls,button{display:none}.lesson{display:block!important}.card{break-inside:avoid}body{background:white}}
+</style></head>
+<body>
+<header><h1>Информатика олимпиадасына даярдык</h1><p>Python • 4–6-сабак • Оффлайн иштейт</p></header>
+<nav><button class="active" data-target="l4">4-сабак</button><button data-target="l5">5-сабак</button><button data-target="l6">6-сабак</button></nav>
+<main>
+<section class="lesson active" id="l4">
+<div class="card"><h2>4-сабак. <code>for</code> цикли</h2><p><b>Максат:</b> белгилүү санда кайталануучу аракеттерди <code>for</code> жана <code>range()</code> менен аткаруу.</p><p><code>range(1, 6)</code> — 1, 2, 3, 4, 5 сандарын берет. Акыркы чек 6 кирбейт.</p><pre>for i in range(1, 6):
+    print(i)</pre></div>
+<div class="card"><h3>Кадамдык көрсөтмө</h3><p>«Кийинки кадам» баскычын басып, <code>i</code> өзгөрмөсүнүн маанисин байкаңыз.</p><div class="digits" id="forDigits"><span class="digit hot">1</span></div><div class="status" id="forStatus">Башталышы: i=1. Цикл 5ке чейин иштейт.</div><div class="controls"><button class="primary" onclick="nextFor()">Кийинки кадам</button><button onclick="resetFor()">Кайра баштоо</button></div></div>
+<div class="card"><h3>Мисал: 1ден n ге чейинки сумманы табуу</h3><pre>n = int(input())
+s = 0
+for i in range(1, n + 1):
+    s += i
+print(s)</pre><p>Киргизүү <code>5</code> → чыгаруу <code>15</code>, анткени 1+2+3+4+5=15.</p><h3>Практика</h3><ol><li>1ден 10го чейинки сандарды чыгар.</li><li>1ден 20га чейинки жуп сандардын суммасын тап.</li><li>Берилген n үчүн n! (факториал) эсепте. Мисалы, 4! = 1×2×3×4 = 24.</li></ol><details><summary>Жооптор</summary><p>1) 1,2,3,4,5,6,7,8,9,10. 2) 110. 3) n=4 болсо 24.</p></details></div>
+</section>
+<section class="lesson" id="l5">
+<div class="card"><h2>5-сабак. Тизмелер (list)</h2><p><b>Максат:</b> бир өзгөрмөдө көп маанини сактоо, индекстер менен иштөө жана тизмени аралап чыгуу.</p><pre>a = [4, 7, 2, 9]
+print(a[0])  # 4
+print(len(a)) # 4</pre><p>Тизменин индекси 0дөн башталат. <code>len(a)</code> тизмедеги элементтердин санын берет.</p></div>
+<div class="card"><h3>Тизмени көз менен байкоо</h3><p>Элементти тандап, анын индекси жана маанисин көрүңүз.</p><div id="listView" class="digits"><span class="digit">4</span><span class="digit">7</span><span class="digit">2</span><span class="digit">9</span></div><div class="status" id="listStatus">Тандалган индекс: 0. Мааниси: 4.</div><div class="controls"><button class="primary" onclick="nextList()">Кийинки элемент</button><button onclick="resetList()">Кайра баштоо</button></div></div>
+<div class="card"><h3>Мисал: тизмедеги эң чоң сан</h3><pre>a = [4, 7, 2, 9]
+mx = a[0]
+for x in a:
+    if x > mx:
+        mx = x
+print(mx)  # 9</pre><h3>Практика</h3><ol><li>[3, 8, 1, 6] тизмесинин элементтеринин суммасын тап.</li><li>[5, 2, 9, 4] тизмесиндеги эң кичине санды тап.</li><li>Тизмеде канча жуп сан бар экенин эсепте: [2, 7, 8, 3, 10].</li></ol><details><summary>Жооптор</summary><p>1) 18. 2) 2. 3) 3 жуп сан.</p></details></div>
+</section>
+<section class="lesson" id="l6">
+<div class="card"><h2>6-сабак. Алгоритмди талдоо жана натыйжаны табуу</h2><p><b>Максат:</b> кодду иштетпей туруп өзгөрмөлөрдүн маанисин кадам сайын аныктоо, циклдин канча жолу иштээрин эсептөө.</p><p>Олимпиадада программаны кол менен трассалоо — туура жоопту табуунун маанилүү ыкмасы.</p></div>
+<div class="card"><h3>Кодду кадам сайын аткаруу</h3><pre>a = [2, 5, 1, 4]
+s = 0
+for x in a:
+    if x % 2 == 0:
+        s += x
+print(s)</pre><p>Программа тизмедеги жуп элементтерди кошот.</p><table><tr><th>x</th><th>Жуппу?</th><th>s</th></tr><tr><td>2</td><td>Ооба</td><td>2</td></tr><tr><td>5</td><td>Жок</td><td>2</td></tr><tr><td>1</td><td>Жок</td><td>2</td></tr><tr><td>4</td><td>Ооба</td><td>6</td></tr></table><p><b>Жооп: 6</b></p></div>
+<div class="card"><h3>Олимпиадалык практика</h3><ol><li>Тизмедеги оң элементтердин санын тап: [-2, 4, 0, 7, -1, 3].</li><li>Тизмедеги эң чоң жана эң кичине элементтердин айырмасын тап: [12, 5, 19, 8].</li><li>Төмөнкү код эмне чыгарат?</li></ol><pre>s = 0
+for i in range(1, 5):
+    s += i * 2
+print(s)</pre><details><summary>Жооптор жана түшүндүрмө</summary><p>1) 3 оң элемент. 2) 19−5=14. 3) 20, анткени 2+4+6+8=20.</p></details></div>
+<div class="card quiz"><h3>Тез текшерүү</h3><p>Бул код эмне чыгарат?</p><pre>a = [3, 6, 2]
+s = 0
+for x in a:
+    s += x
+print(s)</pre><label><input type="radio" name="q6" value="9"> 9</label><label><input type="radio" name="q6" value="11"> 11</label><label><input type="radio" name="q6" value="6"> 6</label><button class="primary" onclick="checkQuiz()">Жоопту текшерүү</button><div class="result" id="quizResult"></div></div>
+</section>
+<div class="card"><h3>Үч окуучуга мелдеш</h3><p>1-окуучу — for цикли менен сумма; 2-окуучу — тизмеден min/max табуу; 3-окуучу — кодду трассалоо. Ар бир туура программага 2 упай, түшүндүрмөгө 1 упай бериңиз.</p><button onclick="window.print()">Басып чыгаруу</button></div>
+</main><footer>HTML файлын браузерде ачсаңыз, интернетсиз иштей берет.</footer>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).classList.add('active')}));
+let fi=1;function renderFor(){document.getElementById('forDigits').innerHTML='<span class="digit hot">'+(fi<=5?fi:'Бүттү')+'</span>';document.getElementById('forStatus').textContent=fi<=5?'Азыр i='+fi+'. Бул маани экранга чыгарылат.':'Цикл 5 жолу аткарылып бүттү.'}function nextFor(){if(fi<=5)fi++;renderFor()}function resetFor(){fi=1;renderFor()}
+let li=0;const arr=[4,7,2,9];function renderList(){document.getElementById('listView').innerHTML=arr.map((x,i)=>'<span class="digit '+(i===li?'hot':'')+'">'+x+'</span>').join('');document.getElementById('listStatus').textContent=li<arr.length?'Индекс: '+li+'. Мааниси: '+arr[li]+'.':'Тизме аяктады.'}function nextList(){if(li<arr.length)li++;else li=0;renderList()}function resetList(){li=0;renderList()}
+function checkQuiz(){let a=document.querySelector('input[name="q6"]:checked');let r=document.getElementById('quizResult');if(!a){r.textContent='Адегенде жоопту тандаңыз.';return}r.textContent=a.value==='11'?'Туура! 3+6+2=11.':'Туура жооп — 11. Элементтердин баарын кошобуз.'}
+</script></body></html>

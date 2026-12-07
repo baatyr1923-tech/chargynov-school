@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python олимпиадасы — Кодду тап!</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f6fb}
+body{margin:0;padding:20px}.wrap{max-width:900px;margin:auto}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 5px 24px #16213e12;margin:14px 0}
+h1{margin:0 0 8px}.muted{color:#64748b}.players,.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+input,button{font:inherit;padding:11px;border:1px solid #cbd5e1;border-radius:10px}button{cursor:pointer;background:#2457d6;color:white;border:0;font-weight:650}button.secondary{background:#e8eefc;color:#1e40af}button:disabled{opacity:.45;cursor:not-allowed}
+.player{padding:12px;background:#f8fafc;border-radius:12px}.player.active{outline:2px solid #2457d6;background:#eef4ff}
+.tag{display:inline-block;background:#e8eefc;color:#1e40af;border-radius:99px;padding:5px 10px;font-size:.85rem}
+pre{background:#101827;color:#e5efff;padding:16px;border-radius:12px;overflow:auto;font-size:1rem}
+.answers button{background:#eef2ff;color:#1e293b;border:1px solid #c7d2fe;text-align:left}.answers button:hover{background:#dbeafe}
+#feedback{min-height:28px;font-weight:700}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.progress div{height:100%;background:#2457d6;width:0}
+@media(max-width:600px){.players,.answers{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<section class="panel">
+<h1>🐍 Python олимпиадасы: «Кодду тап!»</h1>
+<p class="muted">Үч окуучу кезектешип ойнойт. Кодду иштетүүдөн мурда жыйынтыгын ойлонуп, жоопту тандагыла.</p>
+<div class="players" id="players">
+<div class="player active"><label>1-окуучу<br><input id="p0" value="Окуучу 1"></label><p>Упай: <b id="s0">0</b></p></div>
+<div class="player"><label>2-окуучу<br><input id="p1" value="Окуучу 2"></label><p>Упай: <b id="s1">0</b></p></div>
+<div class="player"><label>3-окуучу<br><input id="p2" value="Окуучу 3"></label><p>Упай: <b id="s2">0</b></p></div>
+</div>
+<div class="row" style="margin-top:12px"><span class="tag" id="turn">Кезек: Окуучу 1</span><span class="tag" id="level">1-деңгээл · Жеңил</span><span class="tag">⏱ <b id="time">30</b> сек.</span></div>
+<div class="progress" style="margin-top:12px"><div id="bar"></div></div>
+</section>
+<section class="panel">
+<h2 id="qtitle">1-суроо</h2><p id="question"></p><pre id="code"></pre>
+<div class="answers" id="answers"></div>
+<p id="feedback" aria-live="polite"></p>
+<div class="row"><button id="next" class="secondary" disabled>Кийинки тапшырма →</button><button id="reset" class="secondary">Оюнду кайра баштоо</button></div>
+</section>
+<section class="panel"><h3>Оюндун эрежеси</h3><ul><li>Туура жооп — 10 упай.</li><li>Ар бир суроого 30 секунд берилет.</li><li>Жоопту тандагандан кийин кезек кийинки окуучуга өтөт.</li><li>Бардык суроолор бүткөндө упайлар боюнча жыйынтык чыгат.</li></ul><p class="muted">Эскертүү: бул оюн коддун жыйынтыгын түшүнүүгө арналган. Окуучулар андан соң эсептерди Python чөйрөсүндө өздөрү жазып иштетишсин.</p></section>
+</main>
+<script>
+const qs=[
+{level:"1-деңгээл · Жеңил",q:"Экранга эмне чыгат?",code:"x = 7\\nif x % 2 == 0:\\n    print('Жуп')\\nelse:\\n    print('Так')",a:["Жуп","Так","7"],correct:1,why:"7 саны 2ге бөлүнгөндө калдык 1 болот, демек так сан."},
+{level:"1-деңгээл · Жеңил",q:"Программа кайсы сөздү чыгарат?",code:"n = 4\\nif n > 5:\\n    print('Чоң')\\nelse:\\n    print('Кичине же барабар')",a:["Чоң","Кичине же барабар","4"],correct:1,why:"4 > 5 шарты жалган, ошондуктан else аткарылат."},
+{level:"2-деңгээл · Орто",q:"s өзгөрмөсүнүн акыркы мааниси канча?",code:"s = 0\\nfor i in range(1, 5):\\n    s += i\\nprint(s)",a:["10","15","5"],correct:0,why:"Цикл 1+2+3+4 суммасын эсептейт: 10."},
+{level:"2-деңгээл · Орто",q:"Экранга кандай сандар чыгат?",code:"for i in range(2, 7, 2):\\n    print(i)",a:["2 3 4 5 6","2 4 6","2 4 6 8"],correct:1,why:"range(2, 7, 2) 2ден баштап 2 кадам менен 6га чейин берет."},
+{level:"3-деңгээл · Олимпиадалык",q:"n = 347 болгондо цифралардын суммасы канча?",code:"n = 347\\ns = 0\\nwhile n > 0:\\n    s += n % 10\\n    n //= 10\\nprint(s)",a:["14","347","12"],correct:0,why:"3 + 4 + 7 = 14. % 10 акыркы цифраны алат, // 10 аны алып салат."},
+{level:"3-деңгээл · Олимпиадалык",q:"Бул код эмнени чыгарат?",code:"n = 5\\nwhile n > 0:\\n    print(n, end=' ')\\n    n -= 2",a:["5 4 3 2 1","5 3 1","5 3"],correct:1,why:"n ар жолу 2ге азаят: 5, 3, 1. Андан кийин n терс болот."}
+];
+let idx=0,turn=0,scores=[0,0,0],remaining=30,timer=null,answered=false;
+const $=id=>document.getElementById(id);
+function show(){answered=false;remaining=30;$("feedback").textContent="";$("next").disabled=true;
+if(idx>=qs.length){finish();return}
+let q=qs[idx];$("qtitle").textContent=`${idx+1}-тапшырма`; $("question").textContent=q.q;$("code").textContent=q.code;$("level").textContent=q.level;$("time").textContent=remaining;$("bar").style.width="0%";
+$("answers").innerHTML="";q.a.forEach((a,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+") "+a;b.onclick=()=>answer(i);$("answers").appendChild(b)});
+updateTurn();clearInterval(timer);timer=setInterval(()=>{remaining--;$("time").textContent=remaining;$("bar").style.width=((30-remaining)/30*100)+"%";if(remaining<=0){clearInterval(timer);answer(-1)}},1000)}
+function updateTurn(){$("turn").textContent="Кезек: "+$("p"+turn).value;document.querySelectorAll(".player").forEach((p,i)=>p.classList.toggle("active",i===turn))}
+function answer(choice){if(answered)return;answered=true;clearInterval(timer);let q=qs[idx];let ok=choice===q.correct;if(ok)scores[turn]+=10;$("s"+turn).textContent=scores[turn];$("feedback").textContent=(ok?"Туура! +10 упай. ":"Туура эмес же убакыт бүттү. ")+q.why;
+[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.background="#dcfce7";else if(i===choice)b.style.background="#fee2e2"});$("next").disabled=false}
+function finish(){clearInterval(timer);$("qtitle").textContent="🏁 Оюн аяктады!";$("question").textContent="Жыйынтык:";$("code").textContent=scores.map((s,i)=>$("p"+i).value+": "+s+" упай").join("\\n");$("answers").innerHTML="";$("feedback").textContent="Эң негизгиси — ар бириңер мурункуңардан жакшыраак болууга аракет кылдыңар!";$("next").disabled=true;$("turn").textContent="Жыйынтык";$("level").textContent="Бүттү"}
+$("next").onclick=()=>{idx++;turn=(turn+1)%3;show()};$("reset").onclick=()=>{idx=0;turn=0;scores=[0,0,0];scores.forEach((s,i)=>$("s"+i).textContent=s);show()};
+show();
+</script></body></html>
