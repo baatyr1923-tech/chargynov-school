@@ -62,6 +62,7 @@ func:{tag:"9-сабак · FUNCTIONS — ФУНКЦИЯЛАР",title:"Функц
 {q:"Бул функция кайсы учурда True кайтарат?",c:"def is_even(n):\n    return n % 2 == 0",o:["Сан так болгондо","Сан жуп болгондо","Сан терс болгондо гана","Ар дайым False"],a:1,e:"n % 2 == 0 шарты санды 2ге бөлгөндөгү калдык нөл экенин текшерет. Калдык нөл болсо сан жуп жана функция True кайтарат."}]}
 };
 let topic="list",idx=0,score=0,correct=0,locked=false;
+const SHEETS_ENDPOINT="https://script.google.com/macros/s/AKfycbw8k0xJ2b_QuhMN07HePq7HuvEpPWnnwwzRe86YnGdZMVNwJwLX_7KZHZk4Ef3ir6XyrA/exec";
 const STORE_KEY="chargynov_olympiad_789_scores_v1";
 const freshData=()=>({names:["Окуучу 1","Окуучу 2","Окуучу 3"],active:0,scores:[{list:0,string:0,func:0},{list:0,string:0,func:0},{list:0,string:0,func:0}],attempts:[0,0,0],correct:[0,0,0]});
 function readData(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY));if(d&&Array.isArray(d.names)&&Array.isArray(d.scores))return d}catch(e){}return freshData()}
@@ -77,6 +78,14 @@ const el=id=>document.getElementById(id);
 function load(name){topic=name;idx=0;score=0;correct=0;locked=false;el("score").textContent="0";document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.topic===name));el("done").classList.remove("show");el("quiz").style.display="block";el("tag").textContent=topics[name].tag;el("heading").textContent=topics[name].title;el("intro").textContent=topics[name].intro;render()}
 function render(){let d=topics[topic].items[idx];locked=false;el("count").textContent=(idx+1)+" / 5 тапшырма";el("fill").style.width=(idx/5*100)+"%";el("question").textContent=d.q;el("code").textContent=d.c;el("options").innerHTML="";el("explain").className="explain";el("explain").textContent="";el("next").disabled=true;el("next").textContent=idx===4?"Жыйынтыкты көрүү 🏁":"Кийинки →";d.o.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+") "+v;b.onclick=()=>answer(i);el("options").appendChild(b)})}
 function answer(n){if(locked)return;locked=true;let d=topics[topic].items[idx],ok=n===d.a;if(ok){score+=10;correct++}el("score").textContent=score;[...el("options").children].forEach((b,i)=>{b.disabled=true;if(i===d.a)b.classList.add("good");if(i===n&&!ok)b.classList.add("bad")});let x=el("explain");x.className="explain show "+(ok?"yes":"no");x.innerHTML="<b>"+(ok?"✅ Туура жооп! +10 упай":"💡 Туура жооп: "+String.fromCharCode(65+d.a))+"</b><br>"+d.e;el("next").disabled=false}
-function advance(){if(!locked)return;if(idx<4){idx++;render()}else{const who=board.active;board.scores[who][topic]=Math.max(Number(board.scores[who][topic])||0,score);board.attempts[who]=(board.attempts[who]||0)+1;board.correct[who]=(board.correct[who]||0)+correct;saveData();drawBoard();el("quiz").style.display="none";el("done").classList.add("show");el("fill").style.width="100%";el("summary").textContent="5 тапшырманын "+correct+" суроосуна туура жооп бердиң. Бул оюнда "+(correct*10)+" упай топтодуң. "+(correct===5?"Азаматсың! Баарын туура аткардың!":"Түшүндүрмөлөрдү окуп, дагы бир жолу аракет кыл!")}}
+function sendResult(who,points,right){
+  const name=String(board.names[who]||("Окуучу "+(who+1))).trim();
+  const payload={studentName:name,topic:topic,score:points,correct:right,total:5};
+  el("activeNote").textContent="Жыйынтык Google Sheets'ке жөнөтүлүүдө…";
+  fetch(SHEETS_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(()=>{el("activeNote").textContent="Жыйынтык жөнөтүлдү. Google Sheets таблицасынан текшериңиз."})
+    .catch(()=>{el("activeNote").textContent="Google Sheets'ке жөнөтүү ишке ашкан жок. Интернетти текшерип, кайра аракет кылыңыз."});
+}
+function advance(){if(!locked)return;if(idx<4){idx++;render()}else{const who=board.active;board.scores[who][topic]=Math.max(Number(board.scores[who][topic])||0,score);board.attempts[who]=(board.attempts[who]||0)+1;board.correct[who]=(board.correct[who]||0)+correct;saveData();drawBoard();sendResult(who,score,correct);el("quiz").style.display="none";el("done").classList.add("show");el("fill").style.width="100%";el("summary").textContent="5 тапшырманын "+correct+" суроосуна туура жооп бердиң. Бул оюнда "+(correct*10)+" упай топтодуң. "+(correct===5?"Азаматсың! Баарын туура аткардың!":"Түшүндүрмөлөрдү окуп, дагы бир жолу аракет кыл!")}}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>load(b.dataset.topic)));el("next").addEventListener("click",advance);el("retry").addEventListener("click",()=>load(topic));el("studentSelect").value=String(board.active||0);setStudent();drawBoard();load("list");
 </script></body></html>
