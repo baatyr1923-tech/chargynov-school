@@ -879,5 +879,79 @@ document.querySelectorAll(".bot-question").forEach(function(button){
   });
 });
 </script>
+  
+<style>
+.school-location {
+  max-width: 1160px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #f0f6ff;
+  border-radius: 18px;
+}
+.school-location h2 {
+  text-align: center;
+  color: #102b50;
+}
+.school-location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.school-location img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.school-location iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: 14px;
+}
+.school-location a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #0756a5;
+  font-weight: bold;
+}
+@media(max-width:700px) {
+  .school-location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="school-location">
+  <h2>🏫 Биздин мектеп картада</h2>
+  <p style="text-align:center">
+    Билим — келечекке ачылган эшик!
+  </p>
+
+  <div class="school-location-grid">
+    <div>
+      <img src="school-building.webp"
+           alt="№35 Жумабек Чаргынов атындагы мектеп">
+      <h3>№35 Жумабек Чаргынов атындагы мектеп</h3>
+      <p>Биздин билим уябыз — сыймыгыбыз!</p>
+    </div>
+
+    <div>
+      <iframe
+        src="https://maps.google.com/maps?q=Kamыш-Башы%2C%20Токтогул%2C%20Кыргызстан&output=embed"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+      <a href="https://www.google.com/maps/search/?api=1&query=Камыш-Башы,+Нанай-Ата+көчөсү+8,+Токтогул,+Кыргызстан"
+         target="_blank">
+        📍 Google Maps аркылуу көрүү
+      </a>
+    </div>
+  </div>
+
+  <p><b>Дареги:</b> Жалал-Абад облусу, Токтогул району,
+  Камыш-Башы айылы, Нанай-Ата көчөсү, 8.</p>
+</section>
+
 </body>
 </html>
