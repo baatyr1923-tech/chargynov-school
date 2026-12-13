@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Информатика олимпиадасына даярдоочу интерактивдүү оюндар. Python, алгоритм жана логика.">
+<title>Олимпиада оюндар аренасы | №35 мектеп</title>
+<style>
+:root{--navy:#142b4a;--blue:#2563eb;--green:#16a36a;--ink:#17263b;--muted:#607086;--bg:#f3f7fb;--line:#dce6f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#102747,#245b83);color:white;padding:28px 18px 34px;text-align:center;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:220px;height:220px;border:30px solid #ffffff14;border-radius:50%;right:-50px;top:-110px;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(22px) rotate(18deg)}}
+.wrap{max-width:1050px;margin:auto;padding:20px}.back{color:white;text-decoration:none;display:inline-block;margin-bottom:12px;opacity:.9}
+h1{font-size:clamp(27px,5vw,42px);margin:4px 0}header p{margin:6px auto;max-width:700px;color:#e1edf8}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:14px;padding:8px 16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tab{border:1px solid var(--line);background:white;border-radius:14px;padding:13px 8px;font-weight:700;color:var(--navy);cursor:pointer;transition:.2s}
+.tab:hover,.tab.active{background:#e6f0ff;border-color:#75a6ed;transform:translateY(-2px)}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,30px);box-shadow:0 10px 30px #19395b0b}
+.kicker{color:var(--green);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+h2{color:var(--navy);margin:5px 0 8px}.desc{color:var(--muted);margin-top:0}
+.question{font-size:19px;font-weight:750;margin:22px 0 14px}
+.code{background:#101d30;color:#d8e8ff;border-radius:14px;padding:18px;overflow:auto;font:16px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}
+.option{border:2px solid var(--line);border-radius:12px;padding:13px;text-align:left;background:white;font-size:16px;cursor:pointer;transition:.18s}
+.option:hover{border-color:#78a7e8;background:#f5f9ff}.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:#16a36a;background:#e9fbf2}.option.wrong{border-color:#e05252;background:#fff0f0}
+.feedback{display:none;border-radius:13px;padding:15px;margin:15px 0;animation:pop .25s ease}
+.feedback.show{display:block}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.feedback.good{background:#e8f9f0;border:1px solid #9bdfba}.feedback.bad{background:#fff4e5;border:1px solid #f3ce91}
+.feedback strong{display:block;margin-bottom:4px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+button.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:750;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:not-allowed}.progress{height:9px;background:#e7edf4;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#16a36a,#64c88c);transition:width .35s}
+.small{color:var(--muted);font-size:14px}.result{display:none;text-align:center;padding:20px}.result.show{display:block}.medal{font-size:52px;animation:bounce 1.1s infinite alternate}@keyframes bounce{to{transform:translateY(-8px) scale(1.05)}}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:650px){.tabs{grid-template-columns:repeat(2,1fr)}.options{grid-template-columns:1fr}.wrap{padding:13px}.panel{border-radius:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="back" href="index.html#olympiad-prep">← Башкы бетке кайтуу</a>
+<div style="font-size:34px">🏆 🧠 💻</div><h1>Олимпиада оюндар аренасы</h1>
+<p>Ойлон, байка, кодду талда жана упай топто! Ар бир жооптон кийин түшүндүрмө берилет.</p>
+<div class="stats"><div class="stat">⭐ Упай: <b id="score">0</b></div><div class="stat">🔥 Туура жооп: <b id="streak">0</b></div><div class="stat">🎮 Оюн: <b id="gameName">Коддун жыйынтыгы</b></div></div>
+</div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Оюн тандоо">
+<button class="tab active" data-game="trace">🔍 Кодду оку</button>
+<button class="tab" data-game="bug">🐞 Катаны тап</button>
+<button class="tab" data-game="order">🧩 Алгоритмди түз</button>
+<button class="tab" data-game="logic">⚡ Логика дуэли</button>
+</nav>
+<section class="panel">
+<div class="kicker" id="level">1-оюн · Кодду оку</div>
+<h2 id="title">Программанын жыйынтыгын тап</h2>
+<p class="desc" id="intro">Кодду сап-сап менен оку. Ар бир өзгөрүүнү байкап, экранга эмне чыгарын аныкта.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="small" id="counter">1 / 5 тапшырма</div>
+<div id="play">
+<div class="question" id="question"></div>
+<pre class="code" id="code"></pre>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="controls"><span class="small" id="hint">Кеңеш: өзгөрмөлөрдүн маанисин кадам сайын жаз.</span><button class="primary" id="next" disabled>Кийинки тапшырма →</button></div>
+</div>
+<div class="result" id="result"><div class="medal">🏅</div><h2>Мыкты аракет!</h2><p id="resultText"></p><button class="primary" id="again">Кайра ойноо ↻</button></div>
+</section>
+</main>
+<footer>№35 Жумабек Чаргынов атындагы орто билим берүү мектеби · Информатика олимпиадасына даярдык</footer>
+<script>
+const games={
+trace:{name:"Коддун жыйынтыгы",title:"Программанын жыйынтыгын тап",intro:"Кодду сап-сап менен оку. Ар бир өзгөрүүнү байкап, экранга эмне чыгарын аныкта.",hint:"Кеңеш: өзгөрмөлөрдүн маанисин кадам сайын жаз.",items:[
+{q:"Бул программа эмнени чыгарат?",c:"a = 7\nb = 3\nprint(a + b * 2)",o:["20","13","17","10"],a:1,e:"Адегенде көбөйтүү аткарылат: 3 × 2 = 6. Андан кийин 7 + 6 = 13. Python амалдардын тартибин сактайт."},
+{q:"Экранга кайсы сан чыгат?",c:"n = 347\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)",o:["14","347","15","3"],a:0,e:"n % 10 акыркы цифраны алат: 7, андан кийин 4, андан кийин 3. Алардын суммасы 7 + 4 + 3 = 14. n //= 10 санды акыркы цифрасынан кыскартат."},
+{q:"Цикл канча жолу иштейт?",c:"for i in range(2, 8, 2):\n    print(i)",o:["2 жолу","3 жолу","4 жолу","6 жолу"],a:1,e:"range(2, 8, 2) сандары: 2, 4, 6. 8 саны кирбейт. Демек цикл 3 жолу иштейт."},
+{q:"Экранга эмне чыгат?",c:"x = 10\nif x % 2 == 0:\n    print('Жуп')\nelse:\n    print('Так')",o:["Так","Жуп","10","Ката"],a:1,e:"10 % 2 = 0. Калдык нөл болгондуктан сан жуп. Ошондуктан if бөлүгү аткарылып, «Жуп» чыгат."},
+{q:"Жыйынтыкты тап.",c:"s = 0\nfor i in range(1, 4):\n    s += i\nprint(s)",o:["3","4","6","10"],a:2,e:"Цикл 1, 2, 3 сандарын кошот: 0 + 1 + 2 + 3 = 6. range(1, 4) акыркы 4 санын камтыбайт."}]},
+bug:{name:"Катаны тап",title:"Коддогу катаны аныкта",intro:"Программисттин кодун текшер. Максатка жетиш үчүн кайсы сапты оңдоо керек?",hint:"Кеңеш: шартты жана циклдин чегин кылдат кара.",items:[
+{q:"1ден 5ке чейинки сандардын суммасын эсептөө керек. Кайсы өзгөртүү туура?",c:"s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)\n# Керектүү жооп: 15",o:["range(1, 6) деп өзгөртүү","s = 1 деп өзгөртүү","print(i) деп өзгөртүү","for циклин while кылуу"],a:0,e:"range(1, 5) 1, 2, 3, 4 сандарын гана берет. 5 да кошулушу үчүн range(1, 6) керек. Натыйжа 1+2+3+4+5 = 15."},
+{q:"Сан жуп экенин текшерүү керек. Кайсы шарт туура?",c:"n = 12\nif n % 2 = 0:\n    print('Жуп')",o:["n / 2 == 0","n % 2 == 0","n // 2 == 0","n % 2 != 0"],a:1,e:"Салыштыруу үчүн == колдонулат. % бөлүү калдыгын табат. Жуп сандын 2ге бөлүнгөндөгү калдыгы 0 болот."},
+{q:"Төмөнкү код 5 жолу иштеши керек. Кайсысы туура?",c:"i = 1\nwhile i < 5:\n    print(i)\n    i += 1",o:["i < 6 деп өзгөртүү","i += 2 деп өзгөртүү","while i > 5 кылуу","i = 0 кылуу"],a:0,e:"Баштапкы i=1. i<6 шарты менен 1, 2, 3, 4, 5 чыгат. i<5 болсо 5 чыкпай калат."},
+{q:"Эки сандын чоңун чыгаруу керек. Кайсы сап туура?",c:"a = 8\nb = 11\nif a > b:\n    print(a)\nelse:\n    print(?)",o:["print(a)","print(b)","print(a+b)","print(a*b)"],a:1,e:"a>b жалган, анткени 8 чоң эмес 11ден. Ошондуктан else бөлүгү иштейт жана чоң сан b чыгарылат."},
+{q:"1ден 4кө чейинки сандардын көбөйтүндүсүн табуу үчүн баштапкы маани кандай болушу керек?",c:"p = ?\nfor i in range(1, 5):\n    p *= i\nprint(p)",o:["0","1","4","-1"],a:1,e:"Көбөйтүүдө баштапкы маани 1 болушу керек. 0 болсо кандай санга көбөйтсөк да жыйынтык 0 болуп калат. 1×2×3×4 = 24."}]},
+order:{name:"Алгоритмди түз",title:"Кадамдарды туура иретке кой",intro:"Алгоритмди түшүнүү үчүн аракеттердин туура ыраатын аныкта. Кайсы кадам биринчи аткарылат?",hint:"Кеңеш: киргизүү → эсептөө → чыгаруу тартибин эстеп көр.",items:[
+{q:"Эки санды кошкон программанын туура аткарылуу ирети кайсы?",c:"1. Натыйжаны чыгаруу\n2. Эки санды киргизүү\n3. Сандарды кошуу",o:["2 → 3 → 1","1 → 2 → 3","3 → 2 → 1","2 → 1 → 3"],a:0,e:"Алгач маалымат киргизилет, андан кийин эсептелет, эң аягында жыйынтык экранга чыгарылат."},
+{q:"Сандын цифраларынын суммасын табууда биринчи эмне кылынат?",c:"n = 582\ns = 0\nwhile n > 0:\n    ...",o:["Цифраны n % 10 менен алуу","Сумманы экранга чыгаруу","nди 10го бөлүү","Циклди токтотуу"],a:0,e:"Алгач акыркы цифра n % 10 менен алынат. Андан соң суммага кошулат, n //= 10 менен сан кыскарат. Сан нөл болгондо цикл токтойт."},
+{q:"Сорттоо алгоритминде салыштыруу эмне үчүн керек?",c:"a = [5, 2, 4]\n# Элементтерди иретке келтирүү",o:["Элементтердин ордун аныктоо үчүн","Тизмени өчүрүү үчүн","Сандарды текстке айлантуу үчүн","Циклди токтотуу үчүн"],a:0,e:"Сорттоодо коңшу же тандалган элементтер салыштырылат. Тартип туура эмес болсо, алардын орду алмаштырылат."},
+{q:"Циклди колдонууда эң маанилүү текшерүүлөрдүн бири кайсы?",c:"while шарт:\n    аракет",o:["Шарт качан жалган болорун билүү","Кодду сөзсүз 100 сап кылуу","Бардык өзгөрмөнү текст кылуу","print колдонбоо"],a:0,e:"while цикли шарт чын болуп турганда кайталанат. Шарт качан жалган болорун жана өзгөрмө өзгөрүп турарын текшерүү чексиз циклден сактайт."},
+{q:"Маселени чыгаруунун эң туура башталышы кайсы?",c:"Олимпиадалык маселе берилди.",o:["Дароо код жаза баштоо","Шартты окуп, киргизүү жана чыгарууну аныктоо","Жоопту болжолдоо","Кодду көчүрүү"],a:1,e:"Адегенде маселенин шартын түшүнүп, кандай маалымат берилгенин жана кандай жооп талап кылынарын аныкта. Андан кийин алгоритм түзүп, код жаз."}]},
+logic:{name:"Логика дуэли",title:"Логикалык ой жүгүртүү",intro:"Код жазбай эле логика менен жең! Шарттарды, калдыктарды жана алгоритмдерди түшүн.",hint:"Кеңеш: ар бир вариантты өзүнчө текшер.",items:[
+{q:"Төмөнкү шарт качан чын болот? (x > 3 and x < 8)",c:"x = ?",o:["2","3","5","8"],a:2,e:"and эки шарт тең чын болушун талап кылат. 5 саны 3төн чоң жана 8ден кичине. Калган варианттардын жок дегенде бир шарты туура эмес."},
+{q:"Бул сандардын кайсынысы 3кө бөлүнөт?",c:"21, 22, 25, 28",o:["22","25","28","21"],a:3,e:"21 = 3 × 7, демек 3кө калдыксыз бөлүнөт. Башка сандар 3кө так бөлүнбөйт."},
+{q:"NOT (5 > 2) жыйынтыгы кандай?",c:"NOT — логикалык жокко чыгаруу",o:["True","False","5","Ката"],a:1,e:"5 > 2 — True. NOT чын маанини тескерисине өзгөртөт. Ошондуктан жыйынтык False."},
+{q:"Тизмеде 4 элемент болсо, индекстери кайсылар?",c:"a = [10, 20, 30, 40]",o:["1, 2, 3, 4","0, 1, 2, 3","0, 1, 2, 4","-1, 0, 1, 2"],a:1,e:"Python тизмесинин индекси 0дөн башталат. Төрт элементтин индекстери 0, 1, 2, 3 болот."},
+{q:"Эгер n = 17 болсо, n % 5 канчага барабар?",c:"17 = 5 × 3 + ?",o:["2","3","5","12"],a:0,e:"17ни 5ке бөлгөндө бөлүндү 3, калдык 2 болот. % оператору дал ушул калдыкты берет."}]}
+};
+let game="trace",index=0,score=0,streak=0,answered=false,correctCount=0;
+const $=id=>document.getElementById(id);
+function start(name){game=name;index=0;correctCount=0;answered=false;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.game===name));$("result").classList.remove("show");$("play").style.display="block";$("gameName").textContent=games[game].name;$("title").textContent=games[game].title;$("intro").textContent=games[game].intro;$("hint").textContent=games[game].hint;$("level").textContent="Оюн · "+games[game].name;render()}
+function render(){const item=games[game].items[index];answered=false;$("counter").textContent=(index+1)+" / "+games[game].items.length+" тапшырма";$("bar").style.width=(index/games[game].items.length*100)+"%";$("question").textContent=item.q;$("code").textContent=item.c;$("code").style.display=item.c?"block":"none";$("options").innerHTML="";$("feedback").className="feedback";$("feedback").innerHTML="";$("next").disabled=true;$("next").textContent=index===games[game].items.length-1?"Жыйынтыкты көрүү 🏁":"Кийинки тапшырма →";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+") "+v;b.addEventListener("click",()=>choose(i));$("options").appendChild(b)})}
+function choose(n){if(answered)return;answered=true;const item=games[game].items[index],buttons=[...$("options").children],ok=n===item.a;if(ok){score+=10;streak++;correctCount++}else{streak=0} $("score").textContent=score;$("streak").textContent=streak;buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===n&&!ok)b.classList.add("wrong")});const f=$("feedback");f.className="feedback show "+(ok?"good":"bad");f.innerHTML="<strong>"+(ok?"✅ Туура! +10 упай":"💡 Бул жолу туура эмес. Туура жооп: "+String.fromCharCode(65+item.a))+"</strong>"+item.e;$("next").disabled=false}
+function next(){if(!answered)return;if(index<games[game].items.length-1){index++;render()}else{$("play").style.display="none";$("result").classList.add("show");$("bar").style.width="100%";$("resultText").textContent="Сен "+games[game].items.length+" тапшырманын ичинен "+correctCount+" туура жооп бердиң. Бул оюндан "+(correctCount*10)+" упай топтодуң. "+(correctCount===5?"Сонун! Бардык тапшырманы туура аткардың!":"Ката кеткен суроолордун түшүндүрмөсүн кайра окуп, дагы бир жолу аракет кыл.")}}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>start(b.dataset.game)));$("next").addEventListener("click",next);$("again").addEventListener("click",()=>start(game));start("trace");
+</script>
+</body>
+</html>
