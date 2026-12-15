@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Информатика олимпиадасына даярдык: 10–12-сабактар. Python сорттоо, издөө жана математикалык алгоритмдер.">
+<title>Информатика олимпиадасына даярдык — 10–12-сабактар</title>
+<style>
+:root{--navy:#142b4a;--blue:#2864cf;--green:#159765;--ink:#1c2b40;--muted:#61738a;--bg:#f2f6fb;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#122849,#23618a);color:white;padding:28px 16px;text-align:center}
+.wrap{max-width:980px;margin:auto;padding:18px}.back{color:#e5f1ff;text-decoration:none;font-weight:700}
+h1{font-size:clamp(26px,5vw,40px);margin:10px 0}header p{color:#dcecff;margin:0 auto;max-width:760px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.tab,button{border:1px solid #b8c8dc;border-radius:10px;padding:10px 14px;background:white;color:var(--ink);cursor:pointer;font:inherit}
+.tab{font-weight:800}.tab.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.lesson{display:none}.lesson.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);margin:14px 0;box-shadow:0 6px 20px #17385b0b}
+h2{color:var(--navy);margin:0 0 10px}h3{color:#24527a;margin:12px 0 6px}
+.tag{color:var(--green);font-weight:850;font-size:13px;letter-spacing:.08em}
+pre{background:#111f33;color:#e5efff;padding:15px;border-radius:12px;overflow:auto;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{font-family:ui-monospace,Consolas,monospace;background:#edf3fb;padding:2px 5px;border-radius:5px}
+.output{background:#eaf7ef;border-left:4px solid var(--green);padding:10px 14px;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace}
+.note{background:#edf3fb;border-radius:10px;padding:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:#edf3fb}
+.quiz label{display:block;padding:7px 0}.result{font-weight:750;margin-top:10px}.practice li{margin:8px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.small{color:var(--muted);font-size:14px}
+details{background:#f6f9fc;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}summary{cursor:pointer;font-weight:750;color:var(--navy)}
+footer{text-align:center;color:var(--muted);padding:24px}
+@media(max-width:620px){.tabs{grid-template-columns:1fr}.wrap{padding:12px}table{font-size:13px}th,td{padding:6px}}
+@media print{.tabs,.actions,button,.back{display:none!important}.lesson{display:block!important}.card{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="back" href="index.html#olympiad-prep">← Олимпиада бөлүмүнө кайтуу</a>
+<div style="font-size:34px;margin-top:10px">🏆 🐍 🧠</div>
+<h1>Информатика олимпиадасына даярдык</h1>
+<p>10–12-сабактар · Python 3 · Түшүндүрмө, иштеген мисалдар жана өз алдынча практика</p>
+</div>
+</header>
+<main class="wrap">
+<div class="note"><b>Кантип иштейбиз?</b> Адегенде маселени оку. Андан соң кодду Python IDLE программасына толук көчүрүп иштет. Натыйжаны текшерип, коддогу сандарды өзгөртүп кайра сына.</div>
+<nav class="tabs" aria-label="Сабактарды тандоо">
+<button class="tab active" data-target="l10">10-сабак · Сорттоо</button>
+<button class="tab" data-target="l11">11-сабак · Издөө</button>
+<button class="tab" data-target="l12">12-сабак · Математика</button>
+</nav>
+
+<section class="lesson active" id="l10">
+<div class="card">
+<div class="tag">10-САБАК</div>
+<h2>Сандарды сорттоо — Sorting</h2>
+<p><b>Максат:</b> Тизмедеги сандарды өсүү жана кемүү тартибинде жайгаштырууну үйрөнүү. Олимпиадада берилген маалыматты иреттөө көп кездешет.</p>
+<h3>1-мисал. sort() менен сандарды иреттөө</h3>
+<p><b>Маселе:</b> [8, 3, 10, 1, 6] сандарын кичинеден чоңго карай жайгаштыр.</p>
+<p><b>Түшүндүрмө:</b> <code>sort()</code> тизмени ордунда иреттейт. Демейки боюнча өсүү тартиби колдонулат.</p>
+<pre>a = [8, 3, 10, 1, 6]
+a.sort()
+print(a)</pre>
+<div class="output">[1, 3, 6, 8, 10]</div>
+<h3>2-мисал. Кемүү тартибинде сорттоо</h3>
+<p><b>Маселе:</b> Ушул сандарды чоңунан кичинесине карай чыгар.</p>
+<pre>a = [8, 3, 10, 1, 6]
+a.sort(reverse=True)
+print(a)</pre>
+<div class="output">[10, 8, 6, 3, 1]</div>
+<p><b>Эсте сакта:</b> <code>reverse=True</code> сорттоону тескери тартипте жүргүзөт.</p>
+</div>
+<div class="card">
+<h3>3-мисал. Bubble Sort — кошуна элементтерди салыштыруу</h3>
+<p><b>Маселе:</b> [5, 2, 4, 1] тизмесин кошуна сандарды салыштырып сортто.</p>
+<p><b>Идеясы:</b> Эгер сол жактагы сан оң жактагы сандан чоң болсо, алардын ордун алмаштырабыз. Бир нече айлампадан кийин сандар иреттелет.</p>
+<pre>a = [5, 2, 4, 1]
+n = len(a)
+
+for i in range(n):
+    for j in range(0, n - 1 - i):
+        if a[j] > a[j + 1]:
+            a[j], a[j + 1] = a[j + 1], a[j]
+
+print(a)</pre>
+<div class="output">[1, 2, 4, 5]</div>
+<h3>Кадамдык түшүндүрмө</h3>
+<table><tr><th>Кадам</th><th>Салыштыруу</th><th>Тизменин абалы</th></tr>
+<tr><td>Башында</td><td>—</td><td>[5, 2, 4, 1]</td></tr>
+<tr><td>1</td><td>5 жана 2</td><td>[2, 5, 4, 1]</td></tr>
+<tr><td>2</td><td>5 жана 4</td><td>[2, 4, 5, 1]</td></tr>
+<tr><td>3</td><td>5 жана 1</td><td>[2, 4, 1, 5]</td></tr>
+<tr><td>Кийинки айлампалар</td><td>Кошуналар кайра салыштырылат</td><td>[1, 2, 4, 5]</td></tr></table>
+<div class="note"><b>Маанилүү:</b> Bubble Sort алгоритмин түшүнүү үчүн үйрөнөбүз. Чоң тизмелерди сорттоодо Python'дун даяр <code>sort()</code> функциясы натыйжалуураак.</div>
+</div>
+<div class="card practice">
+<h3>Өз алдынча тапшырмалар</h3>
+<ol><li>[9, 2, 7, 4, 1] тизмесин өсүү тартибинде сортто.</li><li>[12, 5, 20, 8] тизмесин кемүү тартибинде чыгар.</li><li>5 окуучунун упайларын [15, 18, 12, 20, 10] кичинеден чоңго иретте.</li></ol>
+<details><summary>Жоопторду көрүү</summary><p>1) [1, 2, 4, 7, 9]<br>2) [20, 12, 8, 5]<br>3) [10, 12, 15, 18, 20]</p></details>
+</div>
+<div class="card quiz">
+<h3>10-сабактын тест суроосу</h3><p><code>a = [7, 2, 5]</code> андан кийин <code>a.sort()</code> аткарылса, кандай тизме чыгат?</p>
+<label><input type="radio" name="q10" value="a"> [7, 5, 2]</label>
+<label><input type="radio" name="q10" value="b"> [2, 5, 7]</label>
+<label><input type="radio" name="q10" value="c"> [5, 2, 7]</label>
+<button class="primary" onclick="check('q10','b','r10','Туура! sort() сандарды өсүү тартибинде иреттейт.')">Жоопту текшерүү</button><div class="result" id="r10"></div>
+</div>
+</section>
+
+<section class="lesson" id="l11">
+<div class="card">
+<div class="tag">11-САБАК</div><h2>Издөө алгоритмдери — Searching</h2>
+<p><b>Максат:</b> Тизмеден керектүү санды табуу, бар же жок экенин текшерүү жана канча жолу кездешкенин эсептөө.</p>
+<h3>1-мисал. Сан тизмеде барбы?</h3>
+<p><b>Маселе:</b> [4, 8, 2, 9, 5] тизмесинен 9 санын изде.</p>
+<p><b>Түшүндүрмө:</b> <code>in</code> оператору элемент тизмеде бар экенин текшерет. Бар болсо True, жок болсо False чыгарат.</p>
+<pre>a = [4, 8, 2, 9, 5]
+x = 9
+
+if x in a:
+    print("Табылды")
+else:
+    print("Табылган жок")</pre>
+<div class="output">Табылды</div>
+<h3>2-мисал. for цикли менен санды издөө</h3>
+<p><b>Маселе:</b> 7 санын издеп, табылса анын индексин чыгар.</p>
+<pre>a = [3, 7, 2, 9, 5]
+x = 7
+found = -1
+
+for i in range(len(a)):
+    if a[i] == x:
+        found = i
+        break
+
+print(found)</pre>
+<div class="output">1</div>
+<p><b>Түшүндүрмө:</b> Индекс 0дөн башталат. 7 саны экинчи орунда турат, анын индекси 1. <code>break</code> сан табылганда циклди токтотот.</p>
+</div>
+<div class="card">
+<h3>3-мисал. Сан канча жолу кездешет?</h3>
+<p><b>Маселе:</b> [2, 5, 2, 7, 2, 9] тизмесинде 2 саны канча жолу бар?</p>
+<pre>a = [2, 5, 2, 7, 2, 9]
+x = 2
+count = 0
+
+for item in a:
+    if item == x:
+        count += 1
+
+print(count)</pre>
+<div class="output">3</div>
+<p><b>Түшүндүрмө:</b> Цикл ар бир элементти карайт. Элемент 2ге барабар болсо, эсептегич 1ге көбөйөт. Жалпы үч жолу кездешет.</p>
+<h3>4-мисал. Эң биринчи кездешкен орунду табуу</h3>
+<pre>a = [6, 4, 8, 4, 9]
+x = 4
+
+for i in range(len(a)):
+    if a[i] == x:
+        print("Индекси:", i)
+        break</pre>
+<div class="output">Индекси: 1</div>
+</div>
+<div class="card practice">
+<h3>Өз алдынча тапшырмалар</h3>
+<ol><li>[3, 8, 1, 6, 9] тизмесинен 6 санын изде. Индексин чыгар.</li><li>[5, 2, 5, 7, 5, 1] тизмесинде 5 саны канча жолу кездешет?</li><li>[10, 4, 8, 3, 6] тизмесинде 7 саны барбы? «Табылды» же «Табылган жок» деп чыгар.</li></ol>
+<details><summary>Жоопторду көрүү</summary><p>1) Индекси 3.<br>2) 3 жолу.<br>3) Табылган жок.</p></details>
+</div>
+<div class="card quiz">
+<h3>11-сабактын тест суроосу</h3><p><code>a = [5, 8, 3, 8]</code>. <code>a.count(8)</code> канча чыгарат?</p>
+<label><input type="radio" name="q11" value="a"> 1</label><label><input type="radio" name="q11" value="b"> 2</label><label><input type="radio" name="q11" value="c"> 3</label>
+<button class="primary" onclick="check('q11','b','r11','Туура! 8 саны тизмеде эки жолу кездешет.')">Жоопту текшерүү</button><div class="result" id="r11"></div>
+</div>
+</section>
+
+<section class="lesson" id="l12">
+<div class="card">
+<div class="tag">12-САБАК</div><h2>Олимпиадалык математикалык алгоритмдер</h2>
+<p><b>Максат:</b> Сандын бөлгүчтөрүн табуу, жөнөкөй санды аныктоо жана эки сандын эң чоң жалпы бөлгүчүн эсептөө.</p>
+<h3>1-мисал. Сандын бөлгүчтөрүн табуу</h3>
+<p><b>Маселе:</b> 12 санынын бардык оң бөлгүчтөрүн чыгар.</p>
+<p><b>Түшүндүрмө:</b> 1ден 12ге чейин текшеребиз. Эгер 12 санын калдыксыз бөлсө, ал бөлгүч болуп эсептелет.</p>
+<pre>n = 12
+
+for i in range(1, n + 1):
+    if n % i == 0:
+        print(i)</pre>
+<div class="output">1
+2
+3
+4
+6
+12</div>
+<h3>2-мисал. Жөнөкөй санды текшерүү</h3>
+<p><b>Маселе:</b> 17 саны жөнөкөй санбы?</p>
+<p><b>Түшүндүрмө:</b> Жөнөкөй сан 1ге жана өзүнө гана бөлүнөт. 2ден баштап бөлгүч издейбиз. Бөлгүч табылбаса — жөнөкөй сан.</p>
+<pre>n = 17
+prime = True
+
+if n < 2:
+    prime = False
+
+for i in range(2, n):
+    if n % i == 0:
+        prime = False
+
+if prime:
+    print("Жөнөкөй сан")
+else:
+    print("Жөнөкөй эмес")</pre>
+<div class="output">Жөнөкөй сан</div>
+<p class="small">Бул баштапкы, түшүнүүгө жеңил вариант. Кийин текшерүүнү квадраттык тамырга чейин гана жүргүзүп ылдамдатабыз.</p>
+</div>
+<div class="card">
+<h3>3-мисал. ЭЧЖБ — эң чоң жалпы бөлгүч (GCD)</h3>
+<p><b>Маселе:</b> 18 жана 24 сандарынын эң чоң жалпы бөлгүчүн тап.</p>
+<p><b>Түшүндүрмө:</b> ЭЧЖБ — эки санды тең калдыксыз бөлгөн эң чоң сан. Евклид алгоритминде чоң санды кичине санга бөлүп, калдыкты колдонобуз. Калдык 0 болгондо акыркы нөл эмес сан — жооп.</p>
+<pre>a = 18
+b = 24
+
+while b != 0:
+    a, b = b, a % b
+
+print(a)</pre>
+<div class="output">6</div>
+<p><b>Кадамдары:</b></p>
+<table><tr><th>Кадам</th><th>a</th><th>b</th><th>Эсептөө</th></tr>
+<tr><td>Башында</td><td>18</td><td>24</td><td>—</td></tr>
+<tr><td>1</td><td>24</td><td>18</td><td>18 % 24 = 18</td></tr>
+<tr><td>2</td><td>18</td><td>6</td><td>24 % 18 = 6</td></tr>
+<tr><td>3</td><td>6</td><td>0</td><td>18 % 6 = 0</td></tr></table>
+<div class="note"><b>Жыйынтык:</b> ЭЧЖБ(18, 24) = 6. Анткени 18 да, 24 да 6га калдыксыз бөлүнөт.</div>
+</div>
+<div class="card practice">
+<h3>Өз алдынча тапшырмалар</h3>
+<ol><li>20 санынын бардык бөлгүчтөрүн чыгар.</li><li>29 саны жөнөкөйбү же жөнөкөй эмеспи — аныкта.</li><li>ЭЧЖБ(12, 30) маанисин Python менен тап.</li></ol>
+<details><summary>Жоопторду көрүү</summary><p>1) 1, 2, 4, 5, 10, 20.<br>2) Жөнөкөй сан.<br>3) 6.</p></details>
+</div>
+<div class="card quiz">
+<h3>12-сабактын тест суроосу</h3><p>ЭЧЖБ(18, 24) канчага барабар?</p>
+<label><input type="radio" name="q12" value="a"> 3</label><label><input type="radio" name="q12" value="b"> 6</label><label><input type="radio" name="q12" value="c"> 12</label>
+<button class="primary" onclick="check('q12','b','r12','Туура! 18 жана 24 сандарынын эң чоң жалпы бөлгүчү — 6.')">Жоопту текшерүү</button><div class="result" id="r12"></div>
+</div>
+</section>
+
+<div class="card">
+<h2>Мугалим үчүн сабакты уюштуруу</h2>
+<table><tr><th>Иштин түрү</th><th>Убакыт</th></tr><tr><td>Жаңы теманы түшүндүрүү</td><td>10–15 мүнөт</td></tr><tr><td>Кодду чогуу терип иштетүү</td><td>15 мүнөт</td></tr><tr><td>Өз алдынча олимпиадалык тапшырмалар</td><td>20–25 мүнөт</td></tr><tr><td>Тест жана каталарды талдоо</td><td>5–10 мүнөт</td></tr></table>
+<p class="small">Ар бир окуучу коддун жыйынтыгын алдын ала божомолдоп, андан кийин компьютерде текшерсин.</p>
+<div class="actions"><button onclick="window.print()">🖨️ Басып чыгаруу</button><a class="tab" href="index.html#olympiad-prep" style="text-decoration:none">Олимпиада бөлүмүнө кайтуу</a></div>
+</div>
+</main>
+<footer>Информатика олимпиадасына даярдык · Python 3 · №35 Жумабек Чаргынов атындагы мектеп</footer>
+<script>
+document.querySelectorAll('.tab[data-target]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab[data-target]').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');document.getElementById(b.dataset.target).classList.add('active');
+}));
+function check(group,correct,resultId,message){
+ const selected=document.querySelector('input[name="'+group+'"]:checked');
+ const result=document.getElementById(resultId);
+ if(!selected){result.textContent='Адегенде бир жоопту тандаңыз.';result.style.color='#9a5b00';return;}
+ if(selected.value===correct){result.textContent='✅ '+message;result.style.color='#147a4b';}
+ else{result.textContent='❌ Туура эмес. '+message;result.style.color='#b42318';}
+}
+</script>
+</body>
+</html>
