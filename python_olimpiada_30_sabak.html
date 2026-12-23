@@ -38,7 +38,7 @@ footer{text-align:center;padding:24px;color:var(--muted)}
 <p>7–9-класстар үчүн Python 3 тилиндеги 30 сабактык окуу курсу</p>
 <p>Максат: маселени талдоо, алгоритм түзүү жана натыйжалуу программа жазуу.</p>
 </div></header>
-<nav><a href="#program">30 сабактык программа</a><a href="#lesson1">1-сабак</a><a href="#practice">Тапшырмалар</a><a href="#quiz">Тест</a></nav>
+<nav><a href="#program">30 сабактык программа</a><a href="#lesson1">1-сабак</a><a href="#lesson2">2-сабак</a><a href="#lesson3">3-сабак</a><a href="#lesson4">4-сабак</a><a href="#lesson5">5-сабак</a><a href="#practice">Тапшырмалар</a><a href="#quiz">Тест</a></nav>
 <main class="wrap">
 <section class="panel">
 <div class="grid">
@@ -96,6 +96,139 @@ s = a + b          # 3. Эки санды кошот
 print(s)           # 4. Сумманы чыгарат</pre>
 <p>Мисалы, киргизүү 5 жана 7 болсо, <code>s</code> өзгөрмөсүнө 12 сакталат жана экранга 12 чыгат.</p>
 </section>
+
+<section class="panel" id="lesson2">
+<div class="eyebrow">2-САБАК · ӨЗГӨРМӨЛӨР ЖАНА МААЛЫМАТ ТИПТЕРИ</div>
+<h2>Өзгөрмөлөр жана маалымат типтери</h2>
+<p><b>Максаты:</b> өзгөрмөлөрдү туура атоо, бүтүн сан, чыныгы сан, текст жана логикалык маанилерди айырмалоо.</p>
+<h3>1. Өзгөрмө — маалымат сакталган аталыш</h3>
+<pre>student = "Aibek"
+age = 14
+height = 1.62
+is_ready = True
+print(student, age, height, is_ready)</pre>
+<p>Python өзгөрмөнүн тибин маанисине карап аныктайт. Бир өзгөрмөгө кийин башка типтеги маани да берилиши мүмкүн, бирок олимпиадалык коддо маанини туруктуу жана түшүнүктүү сактаган жакшы.</p>
+<h3>2. Негизги маалымат типтери</h3>
+<table><tr><th>Тип</th><th>Мисал</th><th>Түшүндүрмө</th></tr><tr><td><code>int</code></td><td><code>25</code></td><td>Бүтүн сан</td></tr><tr><td><code>float</code></td><td><code>3.14</code></td><td>Чыныгы сан</td></tr><tr><td><code>str</code></td><td><code>"Python"</code></td><td>Текст</td></tr><tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>Логикалык маани</td></tr></table>
+<h3>3. Типти текшерүү жана өзгөртүү</h3>
+<pre>x = "25"
+print(type(x))       # str
+n = int(x)
+print(type(n))       # int
+print(n + 5)         # 30
+
+price = float("12.5")
+print(price * 2)     # 25.0</pre>
+<p><code>int()</code>, <code>float()</code>, <code>str()</code> функциялары маанини тиешелүү типке өзгөртөт. Туура эмес текстти санга айландырууга болбойт: <code>int("abc")</code> ката берет.</p>
+<h3>4. Бир саптан бир нече сан окуу</h3>
+<pre>a, b, c = map(int, input().split())
+print(a + b + c)</pre>
+<p>Киргизүү: <code>4 5 6</code>. Натыйжа: <code>15</code>. <code>split()</code> сапты боштук боюнча бөлөт, <code>map(int, ...)</code> ар бир бөлүктү бүтүн санга айлантат.</p>
+<div class="problem"><span class="level">Практика · 1</span><h3>Жашты эсептөө</h3><p>Туулган жылы берилет. 2026-жылдагы жашын чыгар.</p><pre>2008</pre><p>Чыгышы: <code>18</code></p><details><summary>Чечим</summary><pre>year = int(input())
+print(2026 - year)</pre></details></div>
+<div class="problem"><span class="level">Практика · 2</span><h3>Орточо арифметикалык</h3><p>Үч бүтүн сан берилет. Алардын орточо арифметикалык маанисин чыгар.</p><pre>4 7 10</pre><p>Чыгышы: <code>7.0</code></p><details><summary>Чечим</summary><pre>a, b, c = map(int, input().split())
+print((a + b + c) / 3)</pre></details></div>
+<div class="problem"><span class="level">Олимпиадалык · 3</span><h3>Секундду мүнөткө бөлүү</h3><p>Жалпы секунд саны берилет. Толук мүнөттөрдү жана калган секунддарды чыгар.</p><pre>143</pre><p>Чыгышы: <code>2 23</code></p><details><summary>Чечим</summary><pre>s = int(input())
+print(s // 60, s % 60)</pre></details></div>
+</section>
+
+<section class="panel" id="lesson3">
+<div class="eyebrow">3-САБАК · АРИФМЕТИКАЛЫК АМАЛДАР</div>
+<h2>Арифметикалык амалдар жана туюнтмалар</h2>
+<p><b>Максаты:</b> Python арифметикалык операторлорун колдонуу, амалдардын аткарылуу тартибин түшүнүү жана бүтүн бөлүү менен калдыкты олимпиадалык маселелерде колдонуу.</p>
+<h3>1. Арифметикалык операторлор</h3>
+<table><tr><th>Оператор</th><th>Мисал</th><th>Натыйжа</th></tr><tr><td><code>+</code></td><td><code>9 + 4</code></td><td>13</td></tr><tr><td><code>-</code></td><td><code>9 - 4</code></td><td>5</td></tr><tr><td><code>*</code></td><td><code>9 * 4</code></td><td>36</td></tr><tr><td><code>/</code></td><td><code>9 / 4</code></td><td>2.25</td></tr><tr><td><code>//</code></td><td><code>9 // 4</code></td><td>2</td></tr><tr><td><code>%</code></td><td><code>9 % 4</code></td><td>1</td></tr><tr><td><code>**</code></td><td><code>3 ** 2</code></td><td>9</td></tr></table>
+<h3>2. Амалдардын аткарылуу тартиби</h3>
+<p>Адегенде кашаанын ичиндеги амал, андан кийин даража, көбөйтүү/бөлүү, акырында кошуу/кемитүү аткарылат.</p>
+<pre>print(2 + 3 * 4)      # 14
+print((2 + 3) * 4)    # 20
+print(2 ** 3 + 1)     # 9</pre>
+<h3>3. Цифраларды бөлүп алуу</h3>
+<pre>n = 583
+last = n % 10       # 3
+rest = n // 10      # 58
+middle = (n // 10) % 10  # 8
+first = n // 100    # 5
+print(first, middle, last)</pre>
+<div class="note">Эсиңде болсун: <code>% 10</code> акыркы цифраны берет, <code>// 10</code> акыркы цифраны алып салат.</div>
+<div class="problem"><span class="level">Практика · 1</span><h3>Тик бурчтуктун периметри</h3><p>Узундугу жана туурасы берилген. Периметрин чыгар.</p><pre>8 3</pre><p>Чыгышы: <code>22</code></p><details><summary>Чечим</summary><pre>a, b = map(int, input().split())
+print(2 * (a + b))</pre></details></div>
+<div class="problem"><span class="level">Практика · 2</span><h3>Акыркы эки цифра</h3><p>Бүтүн сан берилет. Анын акыркы эки цифрасын чыгар (сан кеминде эки орундуу).</p><pre>5832</pre><p>Чыгышы: <code>32</code></p><details><summary>Чечим</summary><pre>n = int(input())
+print(n % 100)</pre></details></div>
+<div class="problem"><span class="level">Олимпиадалык · 3</span><h3>Сан цифраларынын суммасы</h3><p>Үч орундуу сан берилет. Цифраларынын суммасын чыгар.</p><pre>729</pre><p>Чыгышы: <code>18</code></p><details><summary>Чечим</summary><pre>n = int(input())
+a = n // 100
+b = (n // 10) % 10
+c = n % 10
+print(a + b + c)</pre></details></div>
+</section>
+
+<section class="panel" id="lesson4">
+<div class="eyebrow">4-САБАК · МААЛЫМАТ КИРГИЗҮҮ ЖАНА ЧЫГАРУУ</div>
+<h2>Маалымат киргизүү жана чыгаруу</h2>
+<p><b>Максаты:</b> бир же бир нече маанини туура окуу, киргизилген маалыматты керектүү типке өзгөртүү жана жоопту талап кылынган форматта чыгаруу.</p>
+<h3>1. input() жана print()</h3>
+<pre>name = input()
+print("Salam,", name)</pre>
+<p>Олимпиадалык системаларда адатта киргизүү/чыгаруу үчүн кошумча суроо текстин жазбайбыз. Маселенин шартында кандай формат көрсөтүлсө, так ошол форматты колдонобуз.</p>
+<h3>2. Бир саптан бир нече маани окуу</h3>
+<pre>x, y = map(int, input().split())
+print(x + y)</pre>
+<p>Киргизүү: <code>10 15</code>. Чыгышы: <code>25</code>.</p>
+<h3>3. Ар башка саптардан окуу</h3>
+<pre>a = int(input())
+b = int(input())
+c = int(input())
+print(a + b + c)</pre>
+<p>Эгер шартта сандар өз-өзүнчө саптарда берилсе, ушул ыкма ыңгайлуу.</p>
+<h3>4. Чыгаруу форматы</h3>
+<pre>a = 5
+b = 3
+print(a, b)          # 5 3
+print(a, b, sep="-") # 5-3
+print("Жооп:", a+b)  # Жооп: 8</pre>
+<p>Автоматтык текшерүүдө көбүнчө жооптун өзү гана талап кылынат. Ошондуктан <code>Жооп:</code> сыяктуу ашыкча сөздөрдү чыгарба.</p>
+<div class="problem"><span class="level">Практика · 1</span><h3>Эки санды көбөйтүү</h3><p>Бир сапта эки бүтүн сан берилет. Көбөйтүндүсүн чыгар.</p><pre>6 7</pre><p>Чыгышы: <code>42</code></p><details><summary>Чечим</summary><pre>a, b = map(int, input().split())
+print(a * b)</pre></details></div>
+<div class="problem"><span class="level">Практика · 2</span><h3>Аты жана классы</h3><p>Биринчи сапта окуучунун аты, экинчи сапта классы берилет. Экөөнү бир сапка чыгар.</p><pre>Nur
+8</pre><p>Чыгышы: <code>Nur 8</code></p><details><summary>Чечим</summary><pre>name = input()
+grade = input()
+print(name, grade)</pre></details></div>
+<div class="problem"><span class="level">Олимпиадалык · 3</span><h3>Сумма жана айырма</h3><p>Бир сапта a жана b берилет. Адегенде суммасын, кийинки сапка айырмасын чыгар.</p><pre>13 5</pre><p>Чыгышы:<pre>18
+8</pre></p><details><summary>Чечим</summary><pre>a, b = map(int, input().split())
+print(a + b)
+print(a - b)</pre></details></div>
+</section>
+
+<section class="panel" id="lesson5">
+<div class="eyebrow">5-САБАК · МАТЕМАТИКАЛЫК ТУЮНТМАЛАР</div>
+<h2>Математикалык туюнтмалар жана формулалар</h2>
+<p><b>Максаты:</b> математикалык формулаларды Python кодуна которуу, кашааларды туура колдонуу жана эсептөөлөрдү текшерүү.</p>
+<h3>1. Формуланы кодго айландыруу</h3>
+<table><tr><th>Математика</th><th>Python</th></tr><tr><td>a + b</td><td><code>a + b</code></td></tr><tr><td>a²</td><td><code>a ** 2</code></td></tr><tr><td>2(a+b)</td><td><code>2 * (a + b)</code></td></tr><tr><td>(a+b)/2</td><td><code>(a + b) / 2</code></td></tr></table>
+<h3>2. Геометриялык формулалар</h3>
+<pre># Квадраттын аянты
+a = int(input())
+print(a * a)
+
+# Үч бурчтуктун негизги аянты
+b, h = map(int, input().split())
+print(b * h / 2)</pre>
+<h3>3. Эки орундуу жана үч орундуу сандар</h3>
+<pre>n = int(input())
+tens = n // 10
+units = n % 10
+print(tens + units)</pre>
+<h3>4. Олимпиадада текшерүү стратегиясы</h3>
+<ul><li>Формуланы кагазга жаз.</li><li>Ар бир өзгөрмө эмнени билдирерин аныкта.</li><li>Кашааларды керектүү жерге кой.</li><li>Кичине мисал менен кол менен текшер.</li><li>Четтик учурларды да кара: нөл, терс сан же бирдей маанилер — шартка жараша.</li></ul>
+<div class="problem"><span class="level">Практика · 1</span><h3>Квадраттын периметри</h3><p>Квадраттын капталы a берилет. Периметрин чыгар.</p><pre>9</pre><p>Чыгышы: <code>36</code></p><details><summary>Чечим</summary><pre>a = int(input())
+print(4 * a)</pre></details></div>
+<div class="problem"><span class="level">Практика · 2</span><h3>Үч сандын орточо мааниси</h3><p>Үч сан берилет. Орточо арифметикалык маанисин эки ондук белгиге чейин чыгар.</p><pre>2 4 9</pre><p>Чыгышы: <code>5.00</code></p><details><summary>Чечим</summary><pre>a, b, c = map(int, input().split())
+print(f"{(a + b + c) / 3:.2f}")</pre></details></div>
+<div class="problem"><span class="level">Олимпиадалык · 3</span><h3>Сапарга кеткен убакыт</h3><p>Аралык s километр, ылдамдык v км/саат берилет. Жол жүрүү убактысын саат менен чыгар. v нөл эмес.</p><pre>150 60</pre><p>Чыгышы: <code>2.5</code></p><details><summary>Чечим</summary><pre>s, v = map(float, input().split())
+print(s / v)</pre></details></div>
+<div class="note"><b>5 сабактын жыйынтыгы:</b> Python программасынын түзүлүшүн, өзгөрмөлөрдү, типтерди, арифметикалык операторлорду жана киргизүү/чыгарууну үйрөндүң. Эми бул билимдерди шарт операторлоруна жана циклдерге колдонууга даярсың.</div>
+</section>
+
 <section class="panel" id="practice">
 <h2>Практикалык тапшырмалар — 9 маселе</h2>
 <p>Ар бир деңгээлге болжолдуу убакыт берилген. Ар бир тапшырманы Python 3 тилинде чеч.</p>
