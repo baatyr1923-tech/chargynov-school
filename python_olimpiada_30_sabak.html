@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="7–9-класстар үчүн Python тили боюнча 30 сабактык информатика олимпиадасына даярдык курсу.">
+<title>Python олимпиадасына даярдык — 30 сабак</title>
+<style>
+:root{--navy:#102b50;--blue:#245eab;--green:#16865b;--bg:#f3f7fb;--ink:#243447;--muted:#627386;--line:#dce5ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#102b50,#1d527d);color:white;padding:34px 18px}
+.wrap{width:min(1050px,92%);margin:auto}header h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:8px 0}header p{color:#e0edf8;margin:8px 0}
+.eyebrow{color:#9ee6c4;font-weight:750;letter-spacing:.04em}
+nav{position:sticky;top:0;background:#ffffffed;border-bottom:1px solid var(--line);z-index:5;padding:10px max(4%,calc((100% - 1050px)/2));display:flex;gap:9px;flex-wrap:wrap}
+nav a,.btn{border:1px solid #c8d6e4;border-radius:9px;padding:8px 13px;text-decoration:none;color:var(--navy);background:white;font:inherit;cursor:pointer}
+nav a:hover,.btn:hover{background:#eaf4ee;border-color:#9bcbb0}
+main{padding:22px 0 50px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #102b500a}
+h2{color:var(--navy);margin:0 0 12px}h3{color:#174574;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.stat{background:#eef5fb;border-radius:12px;padding:15px}.stat b{display:block;font-size:1.5rem;color:var(--navy)}
+.syllabus{columns:2;column-gap:30px;padding-left:22px}.syllabus li{break-inside:avoid;margin:0 0 7px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf2f7;border-radius:4px;padding:1px 4px}
+pre{white-space:pre-wrap;overflow:auto;background:#101827;color:#e8f1ff;padding:15px;border-radius:10px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.problem{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:11px;padding:15px;margin:12px 0;background:#fff}
+.level{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--green)}
+details{margin-top:10px;background:#f5f8fb;border-radius:8px;padding:10px 12px}summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.note{background:#edf7f1;border-left:4px solid var(--green);padding:12px 15px;border-radius:8px}
+.quiz label{display:block;padding:7px 0}.result{font-weight:750;margin-top:10px}
+footer{text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:650px){.syllabus{columns:1}.panel{padding:17px}nav{position:static}}
+@media print{nav,.btn{display:none}body{background:white}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">№35 Жумабек Чаргынов атындагы орто билим берүү мектеби</div>
+<h1>🏆 Информатика олимпиадасына даярдык</h1>
+<p>7–9-класстар үчүн Python 3 тилиндеги 30 сабактык окуу курсу</p>
+<p>Максат: маселени талдоо, алгоритм түзүү жана натыйжалуу программа жазуу.</p>
+</div></header>
+<nav><a href="#program">30 сабактык программа</a><a href="#lesson1">1-сабак</a><a href="#practice">Тапшырмалар</a><a href="#quiz">Тест</a></nav>
+<main class="wrap">
+<section class="panel">
+<div class="grid">
+<div class="stat"><b>30</b>сабак</div><div class="stat"><b>270</b>тапшырма (план боюнча)</div><div class="stat"><b>Python 3</b>программалоо тили</div>
+</div>
+<p class="note"><b>Окуучуга эскертүү:</b> Алгач маселени өзүң чечүүгө аракет кыл. Чечимди жана түшүндүрмөнү тапшырманы аткаргандан кийин гана ач.</p>
+</section>
+<section class="panel" id="program">
+<h2>30 сабактык окуу программасы</h2>
+<ol class="syllabus">
+<li>Python тилине киришүү</li><li>Өзгөрмөлөр жана маалымат типтери</li><li>Арифметикалык амалдар</li><li>Маалымат киргизүү жана чыгаруу</li><li>Математикалык туюнтмалар</li>
+<li>if, elif, else шарттары</li><li>Логикалык операторлор</li><li>for цикли жана range()</li><li>while цикли</li><li>Шарттар жана циклдер боюнча маселелер</li>
+<li>Тизмелер (list)</li><li>Тизмелерди иштетүү</li><li>Саптар (string)</li><li>Саптар боюнча алгоритмдер</li><li>Тизме жана сап боюнча олимпиадалык маселелер</li>
+<li>Функциялар</li><li>Функцияларды колдонуу жана рекурсияга киришүү</li><li>Сандар теориясы</li><li>ЭЧЖБ жана ЭКЖЭ</li><li>Жөнөкөй сандар жана математикалык алгоритмдер</li>
+<li>Сорттоо алгоритмдери</li><li>Издөө алгоритмдери</li><li>Экилик издөө</li><li>Рекурсия</li><li>Алгоритмдердин татаалдыгы</li>
+<li>Prefix Sum</li><li>Two Pointers</li><li>Greedy алгоритмдер</li><li>Динамикалык программалоого киришүү</li><li>Жыйынтыктоочу олимпиадалык сынак</li>
+</ol>
+<p class="small">Сабактар этап-этабы менен даярдалып, бул бөлүмгө кошулуп турат.</p>
+</section>
+<section class="panel" id="lesson1">
+<div class="eyebrow">1-САБАК · PYTHON НЕГИЗДЕРИ</div>
+<h2>Python программалоо тилине киришүү</h2>
+<p><b>Максаты:</b> Python программасынын түзүлүшүн түшүнүү, <code>print()</code> жана <code>input()</code> командаларын колдонуу, өзгөрмө түзүү жана жөнөкөй эсептөөлөрдү аткаруу.</p>
+<h3>1. Python деген эмне?</h3>
+<p>Python — окууга жеңил синтаксиси бар жогорку деңгээлдеги программалоо тили. Программа буйруктардын ирети менен аткарылат. Python кодун Python 3 чөйрөсүндө иштетебиз.</p>
+<h3>2. Экранга маалымат чыгаруу — print()</h3>
+<pre>print("Салам, дүйнө!")
+print(25)
+print(7 + 3)</pre>
+<p>Биринчи сап текстти, экинчи сап санды, үчүнчү сап эсептөөнүн жыйынтыгын чыгарат.</p>
+<h3>3. Өзгөрмө деген эмне?</h3>
+<p>Өзгөрмө — маалыматты сактоо үчүн берилген ат. Мисалы:</p>
+<pre>name = "Aibek"
+age = 14
+score = 92
+print(name)
+print(age)
+print(score)</pre>
+<ul><li><code>name</code> — тексттик маанини сактайт (<code>str</code>).</li><li><code>age</code> жана <code>score</code> — бүтүн сандар (<code>int</code>).</li></ul>
+<h3>4. Маалымат киргизүү — input()</h3>
+<pre>name = input()
+print("Салам,", name)</pre>
+<p><code>input()</code> клавиатурадан маалымат окуйт жана аны текст катары кайтарат. Сан керек болсо <code>int()</code> же <code>float()</code> менен өзгөртөбүз:</p>
+<pre>a = int(input())
+b = int(input())
+print(a + b)</pre>
+<p>Эгер киргизүүдө <code>5</code> жана <code>7</code> берилсе, программа <code>12</code> чыгарат.</p>
+<h3>5. Арифметикалык амалдар</h3>
+<table><tr><th>Амал</th><th>Мисал</th><th>Натыйжа</th></tr>
+<tr><td>Кошуу <code>+</code></td><td><code>8 + 3</code></td><td>11</td></tr><tr><td>Кемитүү <code>-</code></td><td><code>8 - 3</code></td><td>5</td></tr><tr><td>Көбөйтүү <code>*</code></td><td><code>8 * 3</code></td><td>24</td></tr><tr><td>Бөлүү <code>/</code></td><td><code>8 / 2</code></td><td>4.0</td></tr><tr><td>Бүтүн бөлүү <code>//</code></td><td><code>8 // 3</code></td><td>2</td></tr><tr><td>Калдык <code>%</code></td><td><code>8 % 3</code></td><td>2</td></tr><tr><td>Даража <code>**</code></td><td><code>2 ** 3</code></td><td>8</td></tr></table>
+<h3>6. Кодду сап-сап менен талдоо</h3>
+<pre>a = int(input())   # 1. Биринчи санды окуйт
+b = int(input())   # 2. Экинчи санды окуйт
+s = a + b          # 3. Эки санды кошот
+print(s)           # 4. Сумманы чыгарат</pre>
+<p>Мисалы, киргизүү 5 жана 7 болсо, <code>s</code> өзгөрмөсүнө 12 сакталат жана экранга 12 чыгат.</p>
+</section>
+<section class="panel" id="practice">
+<h2>Практикалык тапшырмалар — 9 маселе</h2>
+<p>Ар бир деңгээлге болжолдуу убакыт берилген. Ар бир тапшырманы Python 3 тилинде чеч.</p>
+<div class="problem"><span class="level">Жеңил · 5 мүнөт · 1-маселе</span><h3>Саламдашуу</h3><p>Бир сапка окуучунун атын окуп, <code>Salam, Аты!</code> форматында чыгар.</p><b>Кирүү:</b><pre>Asel</pre><b>Чыгуу:</b><pre>Salam, Asel!</pre><details><summary>Чечимди жана түшүндүрмөнү ачуу</summary><pre>name = input()
+print("Salam,", name + "!")</pre><p><code>input()</code> атты окуйт. <code>print()</code> саламдашуу текстин чыгарат.</p></details></div>
+<div class="problem"><span class="level">Жеңил · 5 мүнөт · 2-маселе</span><h3>Эки сандын суммасы</h3><p>Эки бүтүн сан берилет. Алардын суммасын чыгар.</p><b>Кирүү:</b><pre>5
+7</pre><b>Чыгуу:</b><pre>12</pre><details><summary>Чечимди ачуу</summary><pre>a = int(input())
+b = int(input())
+print(a + b)</pre></details></div>
+<div class="problem"><span class="level">Жеңил · 5 мүнөт · 3-маселе</span><h3>Тик төрт бурчтуктун аянты</h3><p>Тик төрт бурчтуктун узундугу <code>a</code> жана туурасы <code>b</code> берилет. Аянтын чыгар.</p><b>Кирүү:</b><pre>6
+4</pre><b>Чыгуу:</b><pre>24</pre><details><summary>Чечимди ачуу</summary><pre>a = int(input())
+b = int(input())
+print(a * b)</pre><p>Аянт узундук менен тууранын көбөйтүндүсүнө барабар.</p></details></div>
+<div class="problem"><span class="level">Орто · 8 мүнөт · 4-маселе</span><h3>Эки санды алмаштыруу</h3><p>Эки бүтүн сан берилет. Кошумча үчүнчү өзгөрмө колдонбостон, алардын маанилерин алмаштырып, экөөнү жаңы иретте чыгар.</p><b>Кирүү:</b><pre>3 9</pre><b>Чыгуу:</b><pre>9 3</pre><details><summary>Чечимди ачуу</summary><pre>a, b = map(int, input().split())
+a, b = b, a
+print(a, b)</pre><p>Python бир сапта бир нече маанини алмаштырууга мүмкүндүк берет.</p></details></div>
+<div class="problem"><span class="level">Орто · 8 мүнөт · 5-маселе</span><h3>Эки орундуу сандын цифралары</h3><p>Эки орундуу натуралдык сан берилет. Ондуктар цифрасын жана бирдиктер цифрасын өз-өзүнчө чыгар.</p><b>Кирүү:</b><pre>47</pre><b>Чыгуу:</b><pre>4 7</pre><details><summary>Чечимди ачуу</summary><pre>n = int(input())
+tens = n // 10
+units = n % 10
+print(tens, units)</pre><p><code>// 10</code> ондуктарды, <code>% 10</code> бирдиктерди берет.</p></details></div>
+<div class="problem"><span class="level">Орто · 10 мүнөт · 6-маселе</span><h3>Убакытты секундга айландыруу</h3><p>Саат, мүнөт жана секунд берилет. Башынан өткөн жалпы секунддардын санын чыгар.</p><b>Кирүү:</b><pre>1 2 3</pre><b>Чыгуу:</b><pre>3723</pre><details><summary>Чечимди ачуу</summary><pre>h, m, s = map(int, input().split())
+print(h * 3600 + m * 60 + s)</pre><p>Бир саатта 3600 секунд, бир мүнөттө 60 секунд бар.</p></details></div>
+<div class="problem"><span class="level">Олимпиадалык · 15 мүнөт · 7-маселе</span><h3>Үч орундуу сандын цифраларынын суммасы</h3><p>Үч орундуу натуралдык сан берилет. Анын цифраларынын суммасын чыгар.</p><b>Кирүү:</b><pre>347</pre><b>Чыгуу:</b><pre>14</pre><details><summary>Чечимди ачуу</summary><pre>n = int(input())
+a = n // 100
+b = (n // 10) % 10
+c = n % 10
+print(a + b + c)</pre><p>Жүздүк, ондук жана бирдик цифраларын бөлүп алып кошобуз.</p></details></div>
+<div class="problem"><span class="level">Олимпиадалык · 15 мүнөт · 8-маселе</span><h3>Эки орундуу санды тескери жазуу</h3><p>Эки орундуу натуралдык сан берилет. Цифраларынын ордун алмаштырып түзүлгөн санды чыгар.</p><b>Кирүү:</b><pre>58</pre><b>Чыгуу:</b><pre>85</pre><details><summary>Чечимди ачуу</summary><pre>n = int(input())
+a = n // 10
+b = n % 10
+print(b * 10 + a)</pre><p>Бирдик цифрасы жаңы сандын ондугу, ондук цифрасы бирдиги болот.</p></details></div>
+<div class="problem"><span class="level">Олимпиадалык · 20 мүнөт · 9-маселе</span><h3>Тыйындарды бөлүштүрүү</h3><p><code>n</code> сомдук сумманы 10 сомдук жана 1 сомдук тыйындар менен берүү керек. Адегенде 10 сомдуктарды мүмкүн болушунча көп колдон. 10 сомдуктардын жана 1 сомдуктардын санын чыгар.</p><b>Кирүү:</b><pre>47</pre><b>Чыгуу:</b><pre>4 7</pre><details><summary>Чечимди ачуу</summary><pre>n = int(input())
+ten = n // 10
+one = n % 10
+print(ten, one)</pre><p>Бүтүн бөлүү 10 сомдуктардын санын, калдык 1 сомдуктардын санын берет.</p></details></div>
+</section>
+<section class="panel quiz" id="quiz">
+<h2>Билимди текшерүү — 5 суроо</h2>
+<p><b>1.</b> Экранга маалымат чыгаруу үчүн кайсы функция колдонулат?</p>
+<label><input type="radio" name="q1" value="a"> input()</label><label><input type="radio" name="q1" value="b"> print()</label><label><input type="radio" name="q1" value="c"> int()</label>
+<p><b>2.</b> <code>17 % 5</code> жыйынтыгы канча?</p>
+<label><input type="radio" name="q2" value="a"> 2</label><label><input type="radio" name="q2" value="b"> 3</label><label><input type="radio" name="q2" value="c"> 12</label>
+<p><b>3.</b> <code>int(input())</code> эмне кылат?</p>
+<label><input type="radio" name="q3" value="a"> Текстти бүтүн санга айлантып окуйт</label><label><input type="radio" name="q3" value="b"> Санты текстке айлантат</label><label><input type="radio" name="q3" value="c"> Экранга маалымат чыгарат</label>
+<p><b>4.</b> <code>3 ** 2</code> жыйынтыгы канча?</p>
+<label><input type="radio" name="q4" value="a"> 6</label><label><input type="radio" name="q4" value="b"> 9</label><label><input type="radio" name="q4" value="c"> 8</label>
+<p><b>5.</b> <code>23 // 10</code> жыйынтыгы канча?</p>
+<label><input type="radio" name="q5" value="a"> 3</label><label><input type="radio" name="q5" value="b"> 2</label><label><input type="radio" name="q5" value="c"> 2.3</label>
+<button class="btn" onclick="gradeQuiz()">Тестти текшерүү</button><div class="result" id="quizResult" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Көп кездешкен каталар</h2>
+<ul><li>Сан окуганда <code>int(input())</code> ордуна жөн гана <code>input()</code> колдонуп коюу.</li><li>Бүтүн бөлүү <code>//</code> менен кадимки бөлүү <code>/</code> амалдарын чаташтыруу.</li><li>Өзгөрмөнүн атын сан менен баштоо же боштук колдонуу.</li><li>Python тилинде чоң-кичине тамгалар айырмаланарын унутуу: <code>Print</code> эмес, <code>print</code>.</li></ul>
+<h3>Үй тапшырмасы</h3>
+<ol><li>Үч санды окуп, суммасын жана көбөйтүндүсүн чыгар.</li><li>Мүнөт менен берилген убакытты саат жана мүнөткө айландыр.</li><li>Төрт орундуу сандын цифраларынын суммасын тап.</li></ol>
+<p class="note">Кодду жазгандан кийин кеминде үч тест менен текшер: кадимки маани, эң кичине уруксат берилген маани жана четтик учур.</p>
+</section>
+</main>
+<footer>№35 Жумабек Чаргынов атындагы мектеп · Информатика олимпиадасына даярдык</footer>
+<script>
+function gradeQuiz(){const key={q1:"b",q2:"a",q3:"a",q4:"b",q5:"b"};let score=0,answered=0;for(const [q,a] of Object.entries(key)){const v=document.querySelector('input[name="'+q+'"]:checked');if(v){answered++;if(v.value===a)score++;}}const el=document.getElementById("quizResult");if(answered<5){el.textContent="Бардык 5 суроого жооп бериңиз. Азырынча "+answered+" суроо жооптолду.";return;}el.textContent="Жыйынтык: "+score+"/5. "+(score===5?"Азаматсыз! Бардык жооп туура.": "Туура жоопторду кайра карап, теорияны кайталаңыз.");}
+</script>
+</body></html>
