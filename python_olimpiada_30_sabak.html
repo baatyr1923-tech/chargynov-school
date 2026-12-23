@@ -38,7 +38,8 @@ footer{text-align:center;padding:24px;color:var(--muted)}
 <p>7–9-класстар үчүн Python 3 тилиндеги 30 сабактык окуу курсу</p>
 <p>Максат: маселени талдоо, алгоритм түзүү жана натыйжалуу программа жазуу.</p>
 </div></header>
-<nav><a href="#program">30 сабактык программа</a><a href="#lesson1">1-сабак</a><a href="#lesson2">2-сабак</a><a href="#lesson3">3-сабак</a><a href="#lesson4">4-сабак</a><a href="#lesson5">5-сабак</a><a href="#practice">Тапшырмалар</a><a href="#quiz">Тест</a></nav>
+<nav><a href="#program">30 сабактык программа</a><a href="#lesson1">1-сабак</a><a href="#lesson2">2-сабак</a><a href="#lesson3">3-сабак</a><a href="#lesson4">4-сабак</a>
+<a href="#split">split() методу</a><a href="#lesson5">5-сабак</a><a href="#practice">Тапшырмалар</a><a href="#quiz">Тест</a></nav>
 <main class="wrap">
 <section class="panel">
 <div class="grid">
@@ -174,6 +175,32 @@ print("Salam,", name)</pre>
 <pre>x, y = map(int, input().split())
 print(x + y)</pre>
 <p>Киргизүү: <code>10 15</code>. Чыгышы: <code>25</code>.</p>
+<section class="panel" id="split">
+<div class="eyebrow">КОШУМЧА ТЕМА · PYTHON МЕТОДУ</div>
+<h2>split() — сапты бөлүү методу</h2>
+<p><b>split()</b> — текстти белгилүү бир бөлгүч боюнча бөлүп, натыйжасын тизме (<code>list</code>) түрүндө кайтаруучу метод. Эгер бөлгүч көрсөтүлбөсө, боштуктар боюнча бөлөт.</p>
+<h3>1. Боштук боюнча бөлүү</h3>
+<pre>text = "Мен Python үйрөнүп жатам"
+words = text.split()
+print(words)</pre>
+<p>Натыйжасы: <code>['Мен', 'Python', 'үйрөнүп', 'жатам']</code></p>
+<h3>2. Белгилүү белги боюнча бөлүү</h3>
+<pre>text = "Алма,Өрүк,Банан,Жүзүм"
+fruits = text.split(",")
+print(fruits)</pre>
+<p>Натыйжасы: <code>['Алма', 'Өрүк', 'Банан', 'Жүзүм']</code>. Бул мисалда бөлгүч катары үтүр колдонулду.</p>
+<h3>3. Олимпиадада сандарды бир саптан окуу</h3>
+<pre>a, b, c = map(int, input().split())
+print(a + b + c)</pre>
+<p>Киргизүү: <code>10 20 30</code>. Чыгышы: <code>60</code>.</p>
+<ul><li><code>input()</code> — сапты окуйт.</li><li><code>split()</code> — сапты бөлүктөргө ажыратат.</li><li><code>map(int, ...)</code> — ар бир бөлүктү бүтүн санга айландырат.</li><li><code>a, b, c</code> — алынган сандарды өзгөрмөлөргө сактайт.</li></ul>
+<p class="note"><b>Эсиңде болсун:</b> <code>split()</code> өзү сандарды санга айландырбайт. Алгач текстти бөлөт. <code>int()</code> же <code>map(int, ...)</code> аркылуу гана санга айландырабыз.</p>
+<div class="problem"><span class="level">Практика · 1</span><h3>Үч сандын суммасы</h3><p>Бир сапта үч бүтүн сан берилет. Алардын суммасын чыгар.</p><pre>4 7 9</pre><p>Чыгышы: <code>20</code></p><details><summary>Чечим</summary><pre>a, b, c = map(int, input().split())
+print(a + b + c)</pre></details></div>
+<div class="problem"><span class="level">Практика · 2</span><h3>Үтүр менен бөлүнгөн сөздөр</h3><p>Бир сапта үтүр менен бөлүнгөн үч мөмөнүн аталышы берилет. Аларды тизме түрүндө чыгар.</p><pre>Алма,Өрүк,Банан</pre><p>Чыгышы: <code>['Алма', 'Өрүк', 'Банан']</code></p><details><summary>Чечим</summary><pre>fruits = input().split(",")
+print(fruits)</pre></details></div>
+</section>
+
 <h3>3. Ар башка саптардан окуу</h3>
 <pre>a = int(input())
 b = int(input())
