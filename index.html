@@ -931,6 +931,7 @@ footer {
       <p><strong>Бот:</strong> Саламатсызбы! Сурооңузду тандаңыз:</p>
       <button class="bot-question" data-answer="Мектептин дареги: Кыргыз Республикасы, Жалал-Абад облусу, Токтогул району, Өзгөрүш айылы, Нанай-Ата көчөсү №8.">📍 Мектептин дареги</button>
       <button class="bot-question" data-link="#ort">📘 ОРТга даярдануу</button>
+      <button class="bot-question" data-href="python_olimpiada_30_sabak.html">🏆 Информатика олимпиадасына даярдануу</button>
       <button class="bot-question" data-link="#teachers">👩‍🏫 Мугалимдер</button>
       <button class="bot-question" data-link="#news">📰 Жаңылыктар</button>
       <button class="bot-question" data-link="#contact">☎️ Байланыш</button>
@@ -970,7 +971,9 @@ botClose.addEventListener("click", function(){
 
 document.querySelectorAll(".bot-question").forEach(function(button){
   button.addEventListener("click", function(){
-    if(button.dataset.link){
+    if(button.dataset.href){
+      window.location.href = button.dataset.href;
+    } else if(button.dataset.link){
       window.location.hash = button.dataset.link;
       botBox.style.display = "none";
       botButton.style.display = "block";
