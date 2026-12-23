@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python map() функциясы — Информатика олимпиадасына даярдык</title>
+<style>
+:root{--blue:#102b50;--green:#16865b;--light:#f2f6fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;line-height:1.7;color:#263445;background:var(--light)}
+header{background:var(--blue);color:white;padding:22px 5%}header a{color:#bcebd1;text-decoration:none}
+main{width:min(920px,92%);margin:30px auto 60px}.card{background:white;padding:25px;margin:18px 0;border-radius:15px;box-shadow:0 5px 22px #18324d12}
+h1,h2,h3{color:var(--blue)}h1{font-size:clamp(27px,4vw,38px)}pre{background:#102b50;color:#f4f8fc;padding:18px;border-radius:10px;overflow-x:auto;font-size:15px}
+.note{background:#e8f4ed;border-left:5px solid var(--green);padding:14px;border-radius:8px}
+button{background:var(--green);color:white;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;font-size:16px}
+label{display:block;padding:8px;margin:5px 0;background:#f4f7fa;border-radius:7px}
+#feedback{font-weight:bold;margin-top:12px}
+footer{text-align:center;background:#0b203a;color:#d9e5f1;padding:22px}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Мектептин башкы бетине</a><div>№35 Жумабек Чаргынов атындагы орто мектеби</div></header>
+<main>
+<h1>🐍 Python тилиндеги map() функциясы</h1>
+<p>Информатика олимпиадасына даярдык. Бул сабакта <b>map()</b> функциясынын милдетин, колдонулушун жана практикалык мисалдарын үйрөнөбүз.</p>
+<section class="card">
+<h2>1. map() функциясы эмне кылат?</h2>
+<p><code>map()</code> — берилген функцияны тизмедеги ар бир элементке кезеги менен колдонуп, жаңы натыйжаларды берет.</p>
+<p>Жалпы жазылышы:</p>
+<pre>map(функция, тизме)</pre>
+<div class="note">Эсиңде болсун: Python 3тө <code>map()</code> түздөн-түз тизме эмес, map-объект кайтарат. Натыйжаны көрүү үчүн көбүнчө <code>list()</code> колдонобуз.</div>
+</section>
+<section class="card">
+<h2>2. Ар бир санды 2ге көбөйтүү</h2>
+<pre>numbers = [1, 2, 3, 4, 5]
+result = map(lambda x: x * 2, numbers)
+print(list(result))</pre>
+<p><b>Натыйжа:</b> <code>[2, 4, 6, 8, 10]</code></p>
+<p><code>lambda x: x * 2</code> — ар бир элементти эки эсеге көбөйтүүчү чакан функция.</p>
+</section>
+<section class="card">
+<h2>3. Сандарды квадратка көтөрүү</h2>
+<pre>numbers = [2, 3, 4, 5]
+result = map(lambda x: x ** 2, numbers)
+print(list(result))</pre>
+<p><b>Натыйжа:</b> <code>[4, 9, 16, 25]</code></p>
+</section>
+<section class="card">
+<h2>4. Текстти бүтүн санга айландыруу</h2>
+<pre>numbers = ["10", "20", "30", "40"]
+result = map(int, numbers)
+print(list(result))</pre>
+<p><b>Натыйжа:</b> <code>[10, 20, 30, 40]</code></p>
+<p>Бул мисалда <code>int</code> функциясы ар бир тексттик санды бүтүн санга айландырат.</p>
+</section>
+<section class="card">
+<h2>5. Практикалык мисал</h2>
+<p>Берилген тизмедеги ар бир санга 5 кошолу:</p>
+<pre>a = [3, 7, 10, 15, 20]
+b = list(map(lambda x: x + 5, a))
+print(b)</pre>
+<p><b>Натыйжа:</b> <code>[8, 12, 15, 20, 25]</code></p>
+</section>
+<section class="card">
+<h2>6. Билимиңди текшер</h2>
+<p>Төмөнкү код кандай натыйжа чыгарат?</p>
+<pre>a = [1, 2, 3, 4, 5]
+b = list(map(lambda x: x * 2, a))
+print(b)</pre>
+<form id="quiz">
+<label><input type="radio" name="answer" value="a"> [4, 6, 8, 10, 12]</label>
+<label><input type="radio" name="answer" value="b"> [2, 4, 6, 8, 10]</label>
+<label><input type="radio" name="answer" value="c"> [1, 4, 9, 16, 25]</label>
+<button type="submit">Жоопту текшерүү</button>
+<p id="feedback" aria-live="polite"></p>
+</form>
+</section>
+<section class="card">
+<h2>7. Кыскача жыйынтык</h2>
+<ul>
+<li><code>map()</code> — функцияны ар бир элементке колдонот.</li>
+<li><code>lambda</code> — кыска, аты жок функция түзөт.</li>
+<li><code>list()</code> — map натыйжасын тизмеге айландырат.</li>
+</ul>
+<p>Олимпиадалык тапшырмаларда <code>map()</code> киргизилген маалыматтарды иштетүүдө жана тизмелер менен иштөөдө пайдалуу.</p>
+</section>
+</main>
+<footer>© 2026 №35 Жумабек Чаргынов атындагы орто мектеби</footer>
+<script>
+document.getElementById("quiz").addEventListener("submit",function(e){
+ e.preventDefault();
+ const selected=document.querySelector('input[name="answer"]:checked');
+ const feedback=document.getElementById("feedback");
+ if(!selected){feedback.textContent="Адегенде бир жоопту тандаңыз.";feedback.style.color="#a15c00";return;}
+ if(selected.value==="b"){feedback.textContent="Туура! Ар бир сан 2ге көбөйтүлдү.";feedback.style.color="#16865b";}
+ else{feedback.textContent="Ката. x * 2 амалын ар бир санга колдонуп көр.";feedback.style.color="#b42318";}
+});
+</script>
+</body>
+</html>
