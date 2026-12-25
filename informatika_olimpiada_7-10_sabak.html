@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Информатика олимпиадасына даярдык — 7–10-сабактар</title>
+<style>
+:root{--blue:#173d70;--accent:#16865b;--ink:#182438;--muted:#607086;--line:#dce4ed;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#102b50,#245eab);color:white;padding:28px 18px}header .wrap,main{max-width:1000px;margin:auto}header h1{margin:0;font-size:clamp(1.5rem,4vw,2.2rem)}header p{margin:8px 0 0;color:#e1edfa}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:1px solid var(--line);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button,.tab{font:inherit;border:1px solid #b9c9da;border-radius:9px;padding:9px 14px;background:white;color:var(--ink);cursor:pointer}
+nav button.active,.primary{background:var(--accent);border-color:var(--accent);color:white}
+main{padding:18px}.lesson{display:none}.lesson.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 3px 12px #173d700b}
+h2{color:var(--blue);margin:0 0 12px}h3{color:#244b78;margin:18px 0 8px}pre{background:#111c2d;color:#e8f1ff;padding:15px;border-radius:10px;overflow:auto;white-space:pre-wrap}code{font-family:ui-monospace,Consolas,monospace}
+.note{background:#edf5ff;border-left:4px solid #397db8;padding:12px;border-radius:8px;margin:12px 0}.answer{margin-top:10px;padding:10px;background:#eef7f1;border-radius:8px;display:none}
+.task{padding:12px 0;border-bottom:1px solid #edf0f4}.task:last-child{border:0}label{display:block;margin:7px 0}input[type=radio]{margin-right:7px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{font-weight:700;margin-top:10px}.small{color:var(--muted);font-size:.94rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:#edf3fa}
+footer{text-align:center;color:var(--muted);padding:24px}
+@media print{nav,.controls,button{display:none}.lesson{display:block!important}.card{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🏆 Информатика олимпиадасына даярдык</h1><p>Python 3 • 7–10-сабактар • Теория, мисалдар жана олимпиадалык практика</p></div></header>
+<nav>
+<button class="active" data-target="l7">7-сабак: List</button>
+<button data-target="l8">8-сабак: String</button>
+<button data-target="l9">9-сабак: Functions</button>
+<button data-target="l10">10-сабак: Sorting</button>
+</nav>
+<main>
+<section class="lesson active" id="l7">
+<div class="card"><h2>7-сабак. Python тизмелери — List</h2><p><b>Сабактын максаты:</b> бир нече маанини тизмеде сактоо, индекстерди колдонуу, элементтерди кошуу/өчүрүү жана тизмени цикл менен иштетүү.</p>
+<div class="note">Тизменин индекси 0дөн башталат. <code>a[0]</code> — биринчи элемент, <code>a[-1]</code> — акыркы элемент.</div>
+<pre>a = [4, 7, 2, 9]
+print(a[0])     # 4
+print(a[-1])    # 9
+print(len(a))   # 4</pre>
+<h3>Негизги амалдар</h3><table><tr><th>Амал</th><th>Мааниси</th><th>Мисал</th></tr>
+<tr><td><code>append(x)</code></td><td>Аягына элемент кошот</td><td><code>a.append(5)</code></td></tr>
+<tr><td><code>pop()</code></td><td>Акыркы элементти өчүрөт жана кайтарат</td><td><code>a.pop()</code></td></tr>
+<tr><td><code>sort()</code></td><td>Өсүү тартибинде иреттейт</td><td><code>a.sort()</code></td></tr>
+<tr><td><code>min(a), max(a)</code></td><td>Эң кичине/чоң элемент</td><td><code>max(a)</code></td></tr>
+<tr><td><code>sum(a)</code></td><td>Элементтердин суммасы</td><td><code>sum(a)</code></td></tr></table></div>
+<div class="card"><h3>Мисал 1. Эң чоң элементти табуу</h3><pre>a = [4, 7, 2, 9, 3]
+mx = a[0]
+for x in a:
+    if x > mx:
+        mx = x
+print(mx)  # 9</pre><p>Адегенде биринчи элементти эң чоң деп алабыз. Андан кийин ар бир элементти салыштырып, чоңураагын сактайбыз.</p>
+<h3>Мисал 2. Жуп элементтердин суммасы</h3><pre>a = [2, 7, 8, 3, 10]
+s = 0
+for x in a:
+    if x % 2 == 0:
+        s += x
+print(s)  # 20</pre>
+<h3>Кадамдык интерактивдүү мисал</h3><p>Төмөнкү баскыч менен тизмени аралап, жуп сандардын суммасы кантип өзгөрөрүн байкаңыз.</p>
+<div class="note" id="listDemo">Башталышы: сумма = 0</div><div class="controls"><button class="primary" onclick="listStep()">Кийинки элемент</button><button onclick="listReset()">Кайра баштоо</button></div>
+</div>
+<div class="card"><h3>Олимпиадалык тапшырмалар</h3>
+<div class="task"><b>1.</b> <code>[3, 8, 1, 6, 2]</code> тизмесинин элементтеринин суммасын тап.</div>
+<div class="task"><b>2.</b> <code>[5, 2, 9, 4, 1]</code> тизмесиндеги эң кичине санды тап.</div>
+<div class="task"><b>3.</b> <code>[2, 7, 8, 3, 10, 5]</code> тизмесинде канча жуп сан бар?</div>
+<div class="task"><b>4.</b> Берилген тизмедеги терс сандардын суммасын эсепте: <code>[-3, 5, -2, 7, -4]</code>.</div>
+<div class="task"><b>5.</b> Тизмедеги экинчи чоң элементти тап: <code>[4, 9, 2, 9, 7]</code>. (Кайталанган 9 экинчи орун деп эсептелбейт.)</div>
+<div class="task"><b>6.</b> <code>[1, 2, 3, 4, 5]</code> тизмесин тескери тартипте чыгар.</div>
+<div class="task"><b>7.</b> n санын, андан кийин n элементтүү тизме окуп, жуп элементтердин санын чыгар.</div>
+<div class="task"><b>8.</b> Тизмедеги эң чоң жана эң кичине элементтердин айырмасын тап.</div>
+<div class="task"><b>9.</b> Тизмеде берилген x саны бар болсо <code>YES</code>, болбосо <code>NO</code> чыгар.</div>
+<details><summary><b>Тапшырмалардын жооптору</b></summary><p>1) 20. 2) 1. 3) 3. 4) -9. 5) 7. 6) 5 4 3 2 1. 7) <code>n=int(input()); a=list(map(int,input().split())); print(sum(1 for x in a if x%2==0))</code>. 8) <code>max(a)-min(a)</code>. 9) <code>print("YES" if x in a else "NO")</code>.</p></details>
+</div>
+</section>
+<section class="lesson" id="l8">
+<div class="card"><h2>8-сабак. Саптар — String</h2><p><b>Максат:</b> текст менен иштөө, символдорду индекстөө, саптын узундугун жана тамгалардын санын табуу.</p>
+<div class="note">String — символдордун иреттелген тизмеги. Индекс 0дөн башталат. Сапты өзгөртүүгө болбойт (immutable), бирок жаңы сап түзүүгө болот.</div>
+<pre>s = "Python"
+print(s[0])     # P
+print(s[-1])    # n
+print(len(s))   # 6
+print(s[1:4])   # yth</pre>
+<h3>Пайдалуу ыкмалар</h3><table><tr><th>Ыкма</th><th>Түшүндүрмө</th></tr><tr><td><code>lower()</code></td><td>Бардык тамганы кичине кылат</td></tr><tr><td><code>upper()</code></td><td>Бардык тамганы чоң кылат</td></tr><tr><td><code>count(x)</code></td><td>x канча жолу кездешкенин санайт</td></tr><tr><td><code>find(x)</code></td><td>Биринчи кездешкен индексин табат, жок болсо -1</td></tr><tr><td><code>replace(a,b)</code></td><td>a бөлүгүн b менен алмаштырат</td></tr><tr><td><code>split()</code></td><td>Сапты сөздөргө бөлөт</td></tr></table></div>
+<div class="card"><h3>Мисал 1. Саптагы цифралардын санын табуу</h3><pre>s = input()
+cnt = 0
+for ch in s:
+    if ch.isdigit():
+        cnt += 1
+print(cnt)</pre><h3>Мисал 2. Палиндромду текшерүү</h3><p>Палиндром — алдыдан жана арттан окуганда бирдей сап. Мисалы: <code>level</code>, <code>anna</code>.</p><pre>s = input()
+if s == s[::-1]:
+    print("YES")
+else:
+    print("NO")</pre><h3>Мисал 3. Сөздөгү үндүү тамгаларды саноо</h3><pre>s = input().lower()
+vowels = "aeiou"
+cnt = 0
+for ch in s:
+    if ch in vowels:
+        cnt += 1
+print(cnt)</pre><p class="small">Бул мисалда англис тилиндеги үндүүлөр алынган. Кыргызча текст үчүн үндүү тамгалардын топтомун өзүнчө аныктоо керек.</p></div>
+<div class="card"><h3>Олимпиадалык тапшырмалар</h3>
+<div class="task"><b>1.</b> Киргизилген саптын узундугун чыгар.</div><div class="task"><b>2.</b> Саптагы <code>a</code> тамгасы канча жолу кездешерин тап.</div><div class="task"><b>3.</b> Саптагы цифралардын суммасын эсепте. Мисалы <code>a3b7</code> → 10.</div><div class="task"><b>4.</b> Сапты тескери тартипте чыгар.</div><div class="task"><b>5.</b> Сап палиндромбу текшер.</div><div class="task"><b>6.</b> Саптагы боштуктардын санын тап.</div><div class="task"><b>7.</b> Сөздөрдүн санын тап: <code>len(s.split())</code>.</div><div class="task"><b>8.</b> Саптагы чоң тамгалардын санын эсепте: <code>ch.isupper()</code>.</div><div class="task"><b>9.</b> Сапта бардык символдор уникалдуубу текшер.</div>
+<details><summary><b>Жооптор жана код үлгүлөрү</b></summary><pre># 2
+print(s.count('a'))
+# 3
+print(sum(int(ch) for ch in s if ch.isdigit()))
+# 4
+print(s[::-1])
+# 5
+print("YES" if s == s[::-1] else "NO")
+# 6
+print(s.count(" "))
+# 7
+print(len(s.split()))
+# 8
+print(sum(1 for ch in s if ch.isupper()))
+# 9
+print("YES" if len(set(s)) == len(s) else "NO")</pre></details></div>
+</section>
+<section class="lesson" id="l9">
+<div class="card"><h2>9-сабак. Функциялар — Functions</h2><p><b>Максат:</b> кодду бөлүктөргө бөлүү, функция түзүү, параметр жана кайтарылган маанини колдонуу.</p>
+<div class="note"><code>def</code> функцияны аныктайт. <code>return</code> натыйжаны функция чакырылган жерге кайтарат.</div>
+<pre>def square(x):
+    return x * x
+
+print(square(5))  # 25</pre>
+<h3>Параметр жана return</h3><pre>def add(a, b):
+    return a + b
+
+answer = add(7, 3)
+print(answer)  # 10</pre><p>Функцияга 7 жана 3 берилет. Ал алардын суммасын эсептеп, 10 маанисин кайтарат.</p>
+<h3>Эки санды салыштыруу</h3><pre>def maximum(a, b):
+    if a > b:
+        return a
+    return b
+
+print(maximum(12, 8))  # 12</pre></div>
+<div class="card"><h3>Рекурсия жөнүндө түшүнүк</h3><p>Рекурсия — функциянын өзүн-өзү чакырышы. Ар дайым токтотуучу шарт болушу керек.</p><pre>def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))  # 120</pre><p class="small">Чоң n үчүн рекурсиянын тереңдиги чектелиши мүмкүн. Башталгыч олимпиадалык тапшырмаларда цикл менен чыгаруу да пайдалуу.</p></div>
+<div class="card"><h3>Олимпиадалык тапшырмалар</h3>
+<div class="task"><b>1.</b> <code>square(x)</code> функциясын түзүп, x² кайтар.</div><div class="task"><b>2.</b> Үч сандын эң чоңун кайтарган функция жаз.</div><div class="task"><b>3.</b> n саны жуп болсо True, болбосо False кайтар.</div><div class="task"><b>4.</b> n факториалын эсептеген функция жаз.</div><div class="task"><b>5.</b> Сан жөнөкөй санбы текшерген функция түз.</div><div class="task"><b>6.</b> Сандын цифраларынын суммасын кайтарган функция жаз.</div><div class="task"><b>7.</b> Тизмедеги жуп сандардын санын кайтар.</div><div class="task"><b>8.</b> Эки сан үчүн ЭЧЖБны Евклид алгоритми менен тап.</div><div class="task"><b>9.</b> Сап палиндром болсо True кайтар.</div>
+<details><summary><b>Чечимдердин үлгүлөрү</b></summary><pre>def square(x): return x*x
+
+def biggest(a,b,c): return max(a,b,c)
+
+def is_even(n): return n%2==0
+
+def factorial(n):
+    ans=1
+    for i in range(2,n+1): ans*=i
+    return ans
+
+def is_prime(n):
+    if n<2: return False
+    for d in range(2,int(n**0.5)+1):
+        if n%d==0: return False
+    return True
+
+def digit_sum(n):
+    return sum(int(ch) for ch in str(abs(n)))
+
+def count_even(a):
+    return sum(1 for x in a if x%2==0)
+
+def gcd(a,b):
+    while b:
+        a,b=b,a%b
+    return a
+
+def palindrome(s): return s==s[::-1]</pre></details></div>
+</section>
+<section class="lesson" id="l10">
+<div class="card"><h2>10-сабак. Сорттоо алгоритмдери — Sorting</h2><p><b>Максат:</b> элементтерди өсүү же кемүү тартибинде жайгаштыруу, сорттоонун жөнөкөй алгоритмдерин түшүнүү.</p>
+<div class="note">Python'до даяр сорттоо: <code>sorted(a)</code> жаңы тизме берет, ал эми <code>a.sort()</code> баштапкы тизмени өзгөртөт.</div>
+<pre>a = [5, 2, 8, 1]
+print(sorted(a))          # [1, 2, 5, 8]
+print(sorted(a, reverse=True))  # [8, 5, 2, 1]</pre></div>
+<div class="card"><h3>Bubble Sort — көбүкчө сорттоо</h3><p>Коңшу эки элемент салыштырылат. Эгер сол жактагысы чоң болсо, орундарын алмаштырат. Бир нече өтүүдөн кийин тизме иреттелет.</p><pre>a = [5, 1, 4, 2]
+n = len(a)
+for i in range(n):
+    for j in range(0, n-i-1):
+        if a[j] > a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+print(a)  # [1, 2, 4, 5]</pre><p class="small">Убакыт татаалдыгы орточо жана эң начар учурда O(n²). Чоң маалыматтар үчүн Python'дун <code>sort()</code> ыкмасын колдонуу туура.</p>
+<h3>Selection Sort — тандоо аркылуу сорттоо</h3><pre>a = [6, 3, 8, 1]
+for i in range(len(a)):
+    mn = i
+    for j in range(i+1, len(a)):
+        if a[j] < a[mn]:
+            mn = j
+    a[i], a[mn] = a[mn], a[i]
+print(a)  # [1, 3, 6, 8]</pre></div>
+<div class="card"><h3>Интерактивдүү сорттоо</h3><p>«Кийинки өтүү» баскычын басып, Bubble Sort кандай иштээрин көрүңүз.</p><div id="sortView" class="note">5 · 1 · 4 · 2</div><div class="controls"><button class="primary" onclick="sortStep()">Кийинки өтүү</button><button onclick="sortReset()">Кайра баштоо</button></div><p id="sortInfo" class="small">Баштапкы тизме.</p></div>
+<div class="card"><h3>Олимпиадалык тапшырмалар</h3>
+<div class="task"><b>1.</b> <code>[7, 2, 9, 1, 5]</code> тизмесин өсүү тартибинде сортто.</div><div class="task"><b>2.</b> Ошол эле тизмени кемүү тартибинде чыгар.</div><div class="task"><b>3.</b> Берилген n санды окуп, сорттолгон тизмени чыгар.</div><div class="task"><b>4.</b> Тизмедеги эң кичине үч элементти чыгар.</div><div class="task"><b>5.</b> Сөздөрдүн тизмесин алфавит боюнча иретте.</div><div class="task"><b>6.</b> Окуучулардын упайларын чоңунан кичинесине сортто.</div><div class="task"><b>7.</b> Тизмени сорттогондон кийин кайталанган элементтерди бир жолу гана калтыр.</div><div class="task"><b>8.</b> Берилген сандарды жуптары биринчи, тактары андан кийин келгидей сортто.</div><div class="task"><b>9.</b> Эки сорттолгон тизмени бир сорттолгон тизмеге бириктир.</div>
+<details><summary><b>Чечимдердин үлгүлөрү</b></summary><pre># 1
+print(sorted([7,2,9,1,5]))
+# 2
+print(sorted([7,2,9,1,5], reverse=True))
+# 3
+n=int(input())
+a=list(map(int,input().split()))
+print(*sorted(a))
+# 4
+print(sorted(a)[:3])
+# 5
+words=["alma","banana","cherry"]
+print(sorted(words))
+# 6
+print(sorted(scores, reverse=True))
+# 7
+print(sorted(set(a)))
+# 8
+print(*sorted(a, key=lambda x: x%2))
+# 9
+print(*sorted(a+b))</pre></details></div>
+</section>
+<div class="card"><h3>Өз билимиңди текшер</h3><p>Төмөнкү коддун жыйынтыгы кандай болот?</p><pre>a = [4, 1, 3]
+a.sort()
+print(a[1])</pre><label><input type="radio" name="finalq" value="1"> 1</label><label><input type="radio" name="finalq" value="3"> 3</label><label><input type="radio" name="finalq" value="4"> 4</label><button class="primary" onclick="checkFinal()">Жоопту текшерүү</button><div id="finalResult" class="result"></div></div>
+<div class="card"><b>Мугалимге сунуш:</b> ар бир сабакта адегенде теорияны түшүндүрүп, андан кийин мисалдарды окуучулар менен бирге IDLE программасында иштетип көрүңүз. Олимпиадалык 9 тапшырманы деңгээлине жараша үй тапшырмасы же таймаш катары берсеңиз болот.<div class="controls"><button onclick="window.print()">Сабактарды басып чыгаруу</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})">Жогору кайтуу</button></div></div>
+</main>
+<footer>№35 Жумабек Чаргынов атындагы орто билим берүү мектеби • Python олимпиадасына даярдык</footer>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
+const list=[2,7,8,3,10];let lp=0,ls=0;
+function listRender(){document.getElementById('listDemo').textContent=lp<list.length?'Каралып жаткан элемент: '+list[lp]+'. '+(list[lp]%2===0?'Жуп сан, суммага кошулат.':'Так сан, сумма өзгөрбөйт.')+' Азыркы сумма: '+ls:'Бүттү! Жуп сандардын суммасы = '+ls;}
+function listStep(){if(lp<list.length){if(list[lp]%2===0)ls+=list[lp];lp++;listRender()}}
+function listReset(){lp=0;ls=0;listRender()}
+let sa=[5,1,4,2],pass=0;
+function sortRender(){document.getElementById('sortView').textContent=sa.join(' · ');document.getElementById('sortInfo').textContent=pass<sa.length-1?'Өтүү '+(pass+1)+': эң чоң элемент акыркы бош орунга жылат.':'Сорттоо аяктады.'}
+function sortStep(){if(pass<sa.length-1){for(let j=0;j<sa.length-pass-1;j++){if(sa[j]>sa[j+1]){let t=sa[j];sa[j]=sa[j+1];sa[j+1]=t}}pass++;sortRender()}}
+function sortReset(){sa=[5,1,4,2];pass=0;sortRender()}
+function checkFinal(){let x=document.querySelector('input[name="finalq"]:checked');document.getElementById('finalResult').textContent=!x?'Адегенде жоопту тандаңыз.':x.value==='3'?'Туура! Сорттолгон тизме [1, 3, 4], индекс 1деги элемент — 3.':'Туура жооп — 3. Индекс 0дөн башталат.'}
+listRender();sortRender();
+</script>
+</body></html>
